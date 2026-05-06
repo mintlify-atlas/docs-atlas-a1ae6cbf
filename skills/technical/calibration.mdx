@@ -1,0 +1,117 @@
+---
+title: 'A2L, DCM, and Calibration Data Exchange Skills'
+description: 'Three builder and reviewer skill pairs for A2L file generation, DCM dataset authoring, and OEM-to-Tier-1 calibration data exchange agreements.'
+---
+
+The calibration skills in this suite cover the three core artifacts exchanged between ECU software teams, calibration engineers, and OEM and Tier-1 program offices: the A2L description file that exposes internal ECU signals and parameters, the DCM dataset that carries calibration values between tools, and the formal calibration data exchange agreement that governs parameter ownership and handover between organizations. Each skill pair follows the standard builder-then-reviewer chain, producing a structured artifact and a confirmation-measures dashboard.
+
+<Note>
+  The A2L file is the standard interface between ECU software development teams and calibration engineers. It describes every characteristic and measurement accessible via XCP, and is the required input for all major calibration tools: ETAS INCA, Vector CANape, and AVL CONCERTO. Without a correctly structured A2L, calibration engineers cannot access or tune ECU parameters during development, integration testing, or end-of-line calibration.
+</Note>
+
+<AccordionGroup>
+  <Accordion title="a2l-builder + a2l-checklist-reviewer">
+    Produces an A2L description file per ASAM MCD-2 MC v1.7, exposing the full set of calibratable characteristics and measurable signals for a target ECU.
+
+    **What the builder produces**
+
+    **Characteristics** — calibratable parameters accessible for write via XCP:
+
+    | Type | Description |
+    |------|-------------|
+    | `SCALAR` | Single scalar value (e.g., a gain constant) |
+    | `CURVE` | One-dimensional lookup table with an axis |
+    | `MAP` | Two-dimensional lookup table with X and Y axes |
+    | `AXIS_PTS` | Standalone axis point array shared across curves or maps |
+    | `VAL_BLK` | Value block (array of scalars) |
+
+    **Measurements** — internal ECU signals accessible for read via XCP:
+    - Signal name, ECU address, data type, and byte order
+    - Resolution and limits for display in calibration tool
+
+    **Conversion methods** — engineering unit conversion applied to raw ECU values:
+    - Linear (factor + offset)
+    - Rational function
+    - Formula-based conversion
+    - Tabular (value table lookup)
+
+    **Trigger phrase**
+
+    ```text
+    Build an A2L file for [ECU] with [list of parameters]
+    ```
+
+    **Standard:** ASAM MCD-2 MC v1.7
+  </Accordion>
+
+  <Accordion title="dcm-builder + dcm-checklist-reviewer">
+    Produces a DCM (Data Calibration Map) dataset in the ETAS DCM format, enabling calibration value exchange between tools and teams without requiring direct ECU access.
+
+    **What the builder produces**
+    - SCALAR, CURVE, MAP, and AXIS_PTS blocks with calibration values in engineering units
+    - Engineering unit conversion applied to all values for human readability
+    - ETAS INCA-compatible output format for direct import into calibration sessions
+    - Parameter metadata (label, unit, long identifier) matching A2L definitions
+
+    **Trigger phrase**
+
+    ```text
+    Generate a DCM dataset for [ECU] from [A2L file or parameter list]
+    ```
+  </Accordion>
+
+  <Accordion title="calibration-data-exchange-builder + calibration-data-exchange-checklist-reviewer">
+    Produces a formal Calibration Data Exchange agreement defining parameter ownership, responsibility assignment, and exchange format alignment between OEM and Tier-1 organizations.
+
+    **What the builder produces**
+    - Parameter responsibility matrix assigning ownership (OEM, Tier-1, or jointly owned) per parameter or parameter group
+    - OEM-to-Tier-1 calibration ownership and handover agreement with milestone-linked deliverable schedule
+    - Exchange format alignment table specifying the agreed formats per parameter set: A2L, DCM, EEPROM hex, or proprietary
+    - Handover checklist covering A2L version control, value freeze status, and sign-off conditions
+
+    **Trigger phrase**
+
+    ```text
+    Generate a Calibration Data Exchange agreement for [project]
+    ```
+  </Accordion>
+</AccordionGroup>
+
+## Skill pair summary
+
+<CardGroup cols={2}>
+  <Card title="a2l-builder" icon="file-code">
+    ASAM MCD-2 MC v1.7 A2L with characteristics, measurements, and conversion methods. Paired with `a2l-checklist-reviewer`.
+  </Card>
+  <Card title="dcm-builder" icon="arrow-right-arrow-left">
+    ETAS DCM dataset with calibration values in engineering units. Paired with `dcm-checklist-reviewer`.
+  </Card>
+  <Card title="calibration-data-exchange-builder" icon="handshake">
+    OEM-to-Tier-1 exchange agreement with parameter responsibility matrix. Paired with `calibration-data-exchange-checklist-reviewer`.
+  </Card>
+</CardGroup>
+
+## Recommended authoring sequence
+
+<Steps>
+  <Step title="Build the A2L file">
+    Use `a2l-builder` to produce the A2L description file for the ECU. This is the foundational artifact — it defines all accessible characteristics and measurements that calibration engineers will work with in ETAS INCA, Vector CANape, or AVL CONCERTO.
+  </Step>
+  <Step title="Generate the DCM dataset">
+    Use `dcm-builder` with the A2L as input to produce an initial DCM dataset containing starting calibration values. The DCM is the working file passed between software and calibration teams during tuning cycles.
+  </Step>
+  <Step title="Establish the exchange agreement">
+    Use `calibration-data-exchange-builder` to produce the formal OEM-Tier-1 exchange agreement that defines parameter ownership, handover milestones, and the agreed exchange format (A2L, DCM, or EEPROM hex) for each parameter group.
+  </Step>
+  <Step title="Review each artifact">
+    Run the paired checklist reviewer for each builder output. The reviewer produces a visual dashboard with KPI tiles, compliance scoring, and a findings table with recommended actions.
+  </Step>
+</Steps>
+
+## Standards reference
+
+| Skill | Standard |
+|-------|---------|
+| `a2l-builder` | ASAM MCD-2 MC v1.7 |
+| `dcm-builder` | ETAS DCM format (INCA-compatible) |
+| `calibration-data-exchange-builder` | Program-defined (A2L, DCM, EEPROM hex) |

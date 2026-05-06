@@ -1,0 +1,110 @@
+---
+title: "Automotive SPICE Assessment and Improvement Skills"
+description: "Four PAM 3.1/4.0 skill pairs automate ASPICE capability scoring, gap analysis, improvement planning, and audit-ready process evidence packages."
+---
+
+Automotive SPICE (Software Process Improvement and Capability dEtermination) defines the process capability expectations that OEMs place on Tier-1 and Tier-2 suppliers across software, system, hardware, and management process areas. The four skill pairs in this group cover the complete assessment cycle: scoring current capability levels against PAM 3.1 or 4.0, identifying gaps to target levels, building an improvement roadmap with measurable KPIs, and assembling the per-process evidence packages that assessors review. Each pair follows the builder-plus-reviewer pattern, where the reviewer produces a visual dashboard with findings and recommended actions without modifying the builder's structured output.
+
+<Info>
+  OEM ASPICE requirements vary by program tier. Capability Level 2 (Managed) is the most common minimum threshold for production software suppliers. Lead suppliers or those with direct system responsibility for safety-relevant functions are frequently required to demonstrate CL 3 (Established), which requires process institutionalization with a defined process asset. Confirm the specific CL target with your OEM customer before setting gap analysis baselines.
+</Info>
+
+## Skill pairs
+
+<AccordionGroup>
+  <Accordion title="aspice-assessment-builder + aspice-assessment-checklist-reviewer" icon="gauge" defaultOpen={false}>
+    Produces a per-process Capability Level (CL 0–5) scoring report against PAM 3.1 (or PAM 4.0 when specified), covering software, system, hardware, management, acquisition, and supply process areas.
+
+    **Capability levels**
+
+    | CL | Name | Meaning |
+    |----|------|---------|
+    | 0 | Incomplete | Process not performed or fails to achieve its purpose |
+    | 1 | Performed | Process achieves its purpose |
+    | 2 | Managed | Process is planned, monitored, and adjusted |
+    | 3 | Established | Process uses a defined process from the organization's standard set |
+    | 4 | Predictable | Process operates within defined limits to achieve its outcomes |
+    | 5 | Innovating | Process is continuously improved to meet current and projected business goals |
+
+    **Process areas assessed**
+
+    <Tabs>
+      <Tab title="Software engineering">
+        SWE.1 (Software Requirements Analysis), SWE.2 (Software Architectural Design), SWE.3 (Software Detailed Design and Unit Construction), SWE.4 (Software Unit Verification), SWE.5 (Software Integration and Integration Test), SWE.6 (Software Qualification Test)
+      </Tab>
+      <Tab title="System engineering">
+        SYS.1 (Requirements Elicitation), SYS.2 (System Requirements Analysis), SYS.3 (System Architectural Design), SYS.4 (System Integration and Integration Test), SYS.5 (System Qualification Test)
+      </Tab>
+      <Tab title="Hardware engineering">
+        HWE.1 (Hardware Requirements Analysis), HWE.2 (Hardware Design), HWE.3 (Hardware Implementation), HWE.4 (Hardware Integration and Verification), HWE.5 (Hardware Qualification Test)
+      </Tab>
+      <Tab title="Management and support">
+        MAN.3 (Project Management), MAN.5 (Risk Management), SPL.2 (Product Release), ACQ.4 (Supplier Monitoring)
+      </Tab>
+    </Tabs>
+
+    **Trigger phrase:** "Run an ASPICE assessment for our SWE processes"
+  </Accordion>
+
+  <Accordion title="aspice-gap-analysis-builder + aspice-gap-analysis-checklist-reviewer" icon="arrow-up-right-dots" defaultOpen={false}>
+    Consumes the assessment output and produces a structured gap analysis between the current CL and the target CL for each process area, with per-base-practice gap documentation.
+
+    **Gap severity classification**
+
+    | Severity | Definition | Typical remediation urgency |
+    |----------|-----------|----------------------------|
+    | Critical | Base practice or generic practice entirely missing; CL achievement blocked | Immediate — must be resolved before next assessment |
+    | Major | Practice partially implemented or inconsistently applied; CL achievement at risk | Short-term — remediation plan required within current program phase |
+    | Minor | Practice implemented but with documentation or coverage gaps; CL defensible with clarification | Medium-term — track and close in improvement plan |
+
+    Each gap entry captures the affected process, the specific base practice (BP) or generic practice (GP) reference, the evidence examined, the observed gap, the severity, and the assessor rationale. This structured format feeds directly into the improvement plan as actionable items.
+  </Accordion>
+
+  <Accordion title="aspice-improvement-plan-builder + aspice-improvement-plan-checklist-reviewer" icon="map" defaultOpen={false}>
+    Produces an improvement roadmap derived from the gap analysis, with action items, process owners, target completion dates, KPI definitions, and a milestone-based gate structure.
+
+    **Improvement plan structure**
+
+    <Steps>
+      <Step title="Action item definition">
+        Each Critical and Major gap from the gap analysis becomes a discrete action item with a unique ID, a description of the required process change, and an assigned process owner.
+      </Step>
+      <Step title="KPI assignment">
+        Each action item is paired with a measurable KPI that defines what "done" looks like — for example, percentage of SWE.1 work products reviewed per procedure, or number of projects with active risk register per MAN.5.
+      </Step>
+      <Step title="Target date and milestone mapping">
+        Action items are scheduled against program milestones (e.g., PDR, CDR, SOP-12 months) and grouped into improvement gates where progress is formally reviewed.
+      </Step>
+      <Step title="Gate review and reassessment">
+        The gate structure defines decision points where KPI results are compared to targets. Gates feed back into the assessment cycle for delta assessments or full reassessment.
+      </Step>
+    </Steps>
+  </Accordion>
+
+  <Accordion title="aspice-process-evidence-builder + aspice-process-evidence-checklist-reviewer" icon="folder-open" defaultOpen={false}>
+    Assembles a per-process evidence package in assessor-ready format, mapping available work products to base practices and generic practices for each process under assessment.
+
+    **Evidence package structure per process**
+
+    | Section | Content |
+    |---------|---------|
+    | Work products | List of actual artifacts (documents, models, tool outputs) with version and location references |
+    | Base practice coverage | BP-by-BP mapping showing which work products provide evidence for each base practice |
+    | Generic practice coverage | GP-by-GP mapping showing process attribute achievement for the target CL |
+    | Coverage gaps | Any BP or GP with no current evidence, flagged for remediation before the assessment |
+
+    The reviewer checks coverage completeness against the PAM 3.1 process reference model, ensures work products match the required characteristics defined in the PAM, and flags any assessor-visible inconsistencies in the findings table.
+  </Accordion>
+</AccordionGroup>
+
+## Assessment cycle
+
+```mermaid
+flowchart LR
+    A[ASPICE Assessment\nCL 0–5 per process] --> B[Gap Analysis\nCritical / Major / Minor]
+    B --> C[Improvement Plan\nActions + KPIs + milestones]
+    C --> D[Process Evidence\nAudit-ready package]
+    D -->|Delta assessment| A
+```
+
+The cycle is iterative. After an initial assessment and improvement plan execution, a delta assessment or full reassessment consumes the updated evidence package to confirm CL advancement. The builder-reviewer pairs produce consistent structured outputs at each stage, making progress measurable and auditable across assessment cycles.

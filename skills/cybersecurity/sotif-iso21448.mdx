@@ -1,0 +1,144 @@
+---
+title: "ISO 21448 SOTIF Skills for ADAS and Autonomous Vehicles"
+description: "Three builder/reviewer pairs covering ISO 21448:2022 SOTIF analysis, triggering condition cataloging, and validation strategy for L2+ ADAS and AV."
+---
+
+ISO 21448 (SOTIF — Safety of the Intended Functionality) addresses a class of hazards that ISO 26262 does not cover: unsafe behavior caused not by hardware faults or software bugs, but by the performance limitations of sensing and decision-making systems in conditions that were either unknown or underestimated during development. The three skill pairs on this page automate the core SOTIF engineering activities defined in ISO 21448:2022 — from ODD definition and scenario classification through to a structured validation campaign that systematically reduces the unknown unsafe region.
+
+<Note>
+  These skills apply to any L2+ ADAS feature (lane keeping assist, automatic emergency braking, adaptive cruise control) and to autonomous driving functions up to and including SAE Level 5. ISO 21448:2022 explicitly covers intended functionality safety for systems where the specification itself may be insufficient, not just systems where components fail. Both the feature's performance envelope and the interaction between the system and human drivers fall within scope.
+</Note>
+
+## SOTIF Analysis builder and reviewer
+
+`sotif-analysis-builder` produces the foundational SOTIF analysis artifact: ODD definition, performance limitations inventory, and scenario quadrant classification. `sotif-analysis-checklist-reviewer` validates coverage against the ISO 21448:2022 confirmation measures.
+
+**Trigger phrase:** "Run a SOTIF Analysis for our [ADAS function]"
+
+### ODD definition
+
+The Operational Design Domain worksheet captures the conditions under which the ADAS function is intended to operate:
+
+- **Geographic scope:** road type (highway, urban, rural), lane markings, speed limits
+- **Environmental conditions:** weather, lighting, visibility range
+- **Speed range:** minimum activation speed, maximum operational speed
+- **Infrastructure requirements:** map coverage, connectivity dependencies
+- **Traffic conditions:** density, mix of vehicle types, presence of vulnerable road users
+
+### Performance limitations inventory
+
+Every sensor and algorithm in the perception-planning-actuation chain is inventoried for its known performance limitations. These limitations become the foundation of the triggering condition analysis.
+
+### Scenario quadrant classification
+
+ISO 21448:2022 classifies scenarios into four quadrants based on whether the triggering conditions and the resulting unsafe behavior are known or unknown at the time of analysis:
+
+<CardGroup cols={2}>
+  <Card title="Known unsafe — known triggering" icon="triangle-exclamation">
+    The triggering condition is identified and the unsafe behavior it causes is understood. These scenarios must be mitigated before release — either through specification change, system redesign, or a validated ODD restriction.
+  </Card>
+  <Card title="Unknown unsafe — unknown triggering" icon="circle-question">
+    Neither the triggering condition nor the resulting unsafe behavior has been identified yet. The goal of the validation campaign is to systematically move scenarios from this quadrant into known quadrants by expanding test coverage and field monitoring.
+  </Card>
+  <Card title="Known safe" icon="circle-check">
+    Triggering conditions are known but do not cause unsafe behavior — the system responds correctly. These scenarios provide confidence evidence.
+  </Card>
+  <Card title="Unknown safe" icon="circle-info">
+    The system handles the scenario safely, but the triggering conditions were not anticipated during development. Field monitoring can surface these to improve future ODD definitions.
+  </Card>
+</CardGroup>
+
+---
+
+## Triggering Conditions builder and reviewer
+
+`triggering-conditions-builder` produces a structured catalog of every triggering condition category relevant to the ADAS function under analysis. `triggering-conditions-checklist-reviewer` checks completeness against ISO 21448:2022 Annex B category coverage.
+
+### Triggering condition categories
+
+<AccordionGroup>
+  <Accordion title="Environmental triggering conditions">
+    Conditions arising from the physical environment outside the vehicle:
+
+    - **Weather:** rain (light/heavy), snow, hail, fog, ice on road surface
+    - **Lighting:** low sun angle, tunnel transitions, night with oncoming high-beam glare, streetlight flicker
+    - **Road surface:** standing water, black ice, loose gravel, road markings obscured by wear or snow
+    - **Visibility obstructions:** aerosol spray from preceding vehicles, construction dust, smoke
+  </Accordion>
+  <Accordion title="Sensor triggering conditions">
+    Conditions that degrade sensor output quality below the algorithm's operating assumptions:
+
+    - **Camera:** lens saturation from direct sunlight, lens contamination (mud, condensation), motion blur at low frame rate, HDR failure at extreme contrast transitions
+    - **Radar:** multipath reflections from barriers and overhead structures, extended targets that split into multiple detections, cross-polarization loss on wet surfaces
+    - **Lidar:** retroreflector saturation, low-reflectivity targets (matte black vehicles, wet road), range reduction in heavy precipitation
+    - **Ultrasonic:** interference from other ultrasonic systems, foam or soft objects that absorb sound, extreme temperature effects on propagation speed
+  </Accordion>
+  <Accordion title="Road-user triggering conditions">
+    Conditions caused by the behavior or characteristics of other road users:
+
+    - **Vulnerable road users (VRUs):** pedestrians in unexpected locations (mid-block crossing), cyclists with non-standard profiles (cargo bikes, trailers), e-scooters, children
+    - **Unusual road markings:** temporary markings that contradict permanent ones, faded or missing lane lines, non-standard junction layouts
+    - **Unpredictable behavior:** vehicles with non-standard maneuvers, animals on carriageway, stopped emergency vehicles with active lighting
+  </Accordion>
+  <Accordion title="System triggering conditions">
+    Conditions arising from the state or behavior of the ADAS system itself:
+
+    - **Sensor degradation:** gradual calibration drift, partial sensor blockage, intermittent connector faults within the ODD-compliant operating range
+    - **Algorithm confidence thresholds:** edge cases near decision boundaries in classification models, out-of-distribution inputs that produce high-confidence but incorrect outputs
+    - **Actuator response:** latency variation in brake or steering actuators, response asymmetry between left and right steering
+    - **Computational load:** processing latency spikes under high scene complexity that delay control outputs beyond timing assumptions
+  </Accordion>
+  <Accordion title="Driver triggering conditions">
+    Conditions arising from driver state and behavior, particularly relevant where the ADAS function is designed for supervised automation:
+
+    - **Over-trust:** driver fails to monitor the driving environment and cannot resume control within the required reaction time
+    - **Inattention:** eyes-off-road duration exceeds safe limits during L2 operation
+    - **Inappropriate intervention:** driver counter-steers or counter-brakes in response to a correct system action
+    - **Mode confusion:** driver misunderstands which ADAS features are active and their capability boundaries
+  </Accordion>
+</AccordionGroup>
+
+---
+
+## SOTIF Validation Strategy builder and reviewer
+
+`sotif-validation-strategy-builder` produces a structured validation campaign plan designed to provide statistical confidence that the unknown unsafe region has been reduced to an acceptable level. `sotif-validation-strategy-checklist-reviewer` verifies that every triggering condition category has a corresponding validation activity.
+
+### Validation campaign components
+
+<Steps>
+  <Step title="Real-world testing campaign">
+    The real-world test plan specifies the geographic routes, environmental conditions, time-of-day windows, and traffic density targets required to accumulate statistically meaningful exposure to known triggering conditions. The skill generates a scenario coverage matrix mapping each triggering condition to the test routes and sessions expected to surface it.
+  </Step>
+  <Step title="Simulation coverage">
+    The simulation plan specifies:
+
+    - **Scenario-based simulation:** concrete scenarios derived from the triggering conditions catalog, each with defined pass/fail criteria
+    - **Parameter variation:** systematic variation of triggering condition parameters (e.g., rain intensity 0–100 mm/h in steps, sun azimuth 0–360° at 10° increments) to identify performance cliffs
+    - **Corner case injection:** adversarial scenario generation targeting known algorithm weaknesses from the performance limitations inventory
+
+    Simulation addresses triggering conditions that are rare, dangerous to replicate on public roads, or require controlled repeatability for regression testing.
+  </Step>
+  <Step title="Proving ground test catalog">
+    The proving ground catalog lists standardized test scenarios that can be reproduced with high fidelity at a test facility. Each entry specifies the track layout, target and obstacle configurations, environmental conditioning requirements, measurement equipment, and pass/fail thresholds tied to the ISO 21448:2022 evaluation criteria.
+  </Step>
+  <Step title="Field monitoring strategy">
+    The field monitoring plan defines:
+
+    - **Data collection triggers:** conditions under which the vehicle logs extended sensor data (e.g., active safety intervention, driver override, low confidence flag)
+    - **Fleet size and geographic distribution:** statistical model for the exposure needed to surface unknown unsafe scenarios at a target confidence level
+    - **Escalation criteria:** thresholds at which field events trigger a formal SOTIF review cycle
+    - **Feedback loop:** process for converting field-discovered triggering conditions into simulation scenarios and specification updates
+  </Step>
+</Steps>
+
+## Related pages
+
+<CardGroup cols={2}>
+  <Card title="ISO/SAE 21434 cybersecurity overview" icon="lock" href="/skills/cybersecurity/iso21434-overview">
+    Overview of the six cybersecurity skill pairs and the UN R155-mandated chain from TARA to secure coding.
+  </Card>
+  <Card title="TARA through CS Architecture" icon="shield" href="/skills/cybersecurity/tara-to-architecture">
+    Deep dive into threat modeling, CAL assignment, CSR derivation, and cryptographic architecture.
+  </Card>
+</CardGroup>

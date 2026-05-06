@@ -1,0 +1,148 @@
+---
+title: 'AUTOSAR Classic and Adaptive Platform Skills'
+description: 'Five builder and reviewer skill pairs covering AUTOSAR Classic R22-11 SWC, Composition, BSW, RTE mapping, and Adaptive R22-11 application manifests.'
+---
+
+The AUTOSAR skills in this suite span both the Classic and Adaptive platforms, covering the full authoring lifecycle from individual Software Component (SWC) definition through BSW configuration, RTE mapping, and Adaptive application manifest generation. Each skill pair follows the same builder-then-reviewer chain: the builder produces the structured artifact, and the reviewer runs a confirmation-measures checklist against it, producing a visual dashboard with KPI tiles, compliance bars, and findings tables. All five pairs target AUTOSAR R22-11.
+
+<Tabs>
+  <Tab title="Classic platform">
+    The Classic platform skills cover the layered AUTOSAR architecture from application-layer SWCs down through BSW and the RTE that connects them.
+
+    <AccordionGroup>
+      <Accordion title="autosar-swc-builder + autosar-swc-checklist-reviewer">
+        Produces a complete AUTOSAR Classic Software Component artifact including port definitions, runnable entities, and timing infrastructure.
+
+        **What the builder produces**
+        - Sender-Receiver and Client-Server port interfaces with data element and operation definitions
+        - Runnable entities with TimingEvent, InitEvent, and DataReceivedEvent triggers
+        - Exclusive areas for shared-resource protection
+        - Internal behavior specification ready for RTE generation
+
+        **Trigger phrase**
+
+        ```text
+        Build an AUTOSAR SWC for my [function name] component
+        ```
+
+        **Standard:** AUTOSAR Classic R22-11
+      </Accordion>
+
+      <Accordion title="autosar-composition-builder + autosar-composition-checklist-reviewer">
+        Produces a Composition SWC that assembles individual component instances into an ECU-level component architecture.
+
+        **What the builder produces**
+        - Composition SWC with named component prototypes
+        - Assembly connectors routing signals between two SWC ports (SWC-to-SWC)
+        - Delegation connectors exposing inner ports at the composition boundary (SWC-to-port)
+        - Complete ECU-level component topology ready for system extract
+
+        **Trigger phrase**
+
+        ```text
+        Build an AUTOSAR Composition for [ECU name] combining [list of SWCs]
+        ```
+      </Accordion>
+
+      <Accordion title="autosar-bsw-config-builder + autosar-bsw-config-checklist-reviewer">
+        Produces BSW configuration spanning all four layers of the AUTOSAR Basic Software stack for a target MCU and ECU.
+
+        **What the builder produces across BSW layers**
+
+        | Layer | Modules covered |
+        |-------|----------------|
+        | MCAL (Microcontroller Abstraction) | ADC, DIO, PORT, SPI, PWM, CAN, FlexRay, LIN |
+        | ECU Abstraction | IoHwAb, MemIf, ComM |
+        | Service Layer | NvM, Dem, Dcm, BswM, WdgM, EcuM |
+        | Complex Drivers | CDD |
+
+        **Trigger phrase**
+
+        ```text
+        Generate BSW config for our [MCU] ECU
+        ```
+      </Accordion>
+
+      <Accordion title="autosar-rte-mapping-builder + autosar-rte-mapping-checklist-reviewer">
+        Produces the Runtime Environment (RTE) mapping artifact that routes signals to ports and schedules runnables onto OS tasks.
+
+        **What the builder produces**
+        - Signal-to-port routing table linking system signals to SWC port interfaces
+        - Runnable-to-task scheduling assignment with period and offset values
+        - Exclusive area binding with InterruptCategory classification
+        - RTE contract header scaffold for code generation integration
+
+        **Trigger phrase**
+
+        ```text
+        Generate an RTE mapping for [ECU name] using [composition artifact]
+        ```
+      </Accordion>
+    </AccordionGroup>
+  </Tab>
+
+  <Tab title="Adaptive platform">
+    The Adaptive platform skill pair targets AUTOSAR Adaptive R22-11 and produces the manifest set required to deploy a service-oriented application on an Adaptive Platform stack.
+
+    <AccordionGroup>
+      <Accordion title="autosar-adaptive-app-builder + autosar-adaptive-app-checklist-reviewer">
+        Produces the full manifest bundle for an AUTOSAR Adaptive application, covering service interface definition, machine configuration, and middleware binding.
+
+        **What the builder produces**
+        - Application manifest with process and execution dependency declarations
+        - Service interface definition (methods, events, fields)
+        - Machine manifest with network endpoint and resource group configuration
+        - ara::com binding: service discovery configuration and SOME/IP transport mapping
+        - ara::exec execution management: startup, shutdown, and functional cluster dependencies
+
+        **Trigger phrase**
+
+        ```text
+        Build an AUTOSAR Adaptive app for [service name]
+        ```
+
+        **Standard:** AUTOSAR Adaptive R22-11
+      </Accordion>
+    </AccordionGroup>
+  </Tab>
+</Tabs>
+
+## Skill pair summary
+
+<CardGroup cols={2}>
+  <Card title="autosar-swc-builder" icon="puzzle-piece">
+    Classic SWC with ports, runnables, timing events, init events, and exclusive areas. Paired with `autosar-swc-checklist-reviewer`.
+  </Card>
+  <Card title="autosar-composition-builder" icon="diagram-project">
+    Composition SWC with assembly and delegation connectors for ECU-level architecture. Paired with `autosar-composition-checklist-reviewer`.
+  </Card>
+  <Card title="autosar-bsw-config-builder" icon="layer-group">
+    BSW configuration across MCAL, ECU Abstraction, Service Layer, and Complex Drivers. Paired with `autosar-bsw-config-checklist-reviewer`.
+  </Card>
+  <Card title="autosar-rte-mapping-builder" icon="arrows-left-right">
+    RTE signal-to-port routing, runnable-to-task scheduling, and exclusive area binding. Paired with `autosar-rte-mapping-checklist-reviewer`.
+  </Card>
+  <Card title="autosar-adaptive-app-builder" icon="server">
+    Adaptive application manifests with ara::com and ara::exec configuration. Paired with `autosar-adaptive-app-checklist-reviewer`.
+  </Card>
+</CardGroup>
+
+## How the chain works
+
+<Steps>
+  <Step title="Build the SWC">
+    Use `autosar-swc-builder` to produce individual SWC artifacts with port interfaces and internal behavior.
+  </Step>
+  <Step title="Assemble the composition">
+    Feed one or more SWC outputs into `autosar-composition-builder` to produce the ECU-level composition topology.
+  </Step>
+  <Step title="Configure BSW">
+    Run `autosar-bsw-config-builder` for the target MCU and ECU to produce the full BSW configuration stack.
+  </Step>
+  <Step title="Map the RTE">
+    Use `autosar-rte-mapping-builder` with the composition artifact to produce signal routing and task scheduling.
+  </Step>
+  <Step title="Review each artifact">
+    Each builder output is independently reviewed by its paired checklist reviewer, which outputs a dashboard with KPI tiles and a findings table.
+  </Step>
+</Steps>

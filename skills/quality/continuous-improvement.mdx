@@ -1,0 +1,153 @@
+---
+title: "Continuous Improvement Skills: 8D, 5-Why, MSA, and SPC"
+description: "Five skill pairs for 8D, 5-Why, fishbone root cause analysis, MSA Gauge R&R, and SPC capability studies — with auto-verification of quantitative thresholds."
+---
+
+Continuous improvement in automotive production requires structured, repeatable methods that produce auditable outputs — not informal analysis. The five skill pairs in this group cover the main techniques mandated by IATF 16949 and referenced in AIAG core tool manuals: 8D for warranty and customer complaint resolution, 5-Why and fishbone for root cause analysis, Gauge R&R for measurement system qualification, and SPC for ongoing process capability monitoring. Each builder produces a structured deliverable, and the paired reviewer runs a confirmation-measures checklist with auto-verification of quantitative thresholds where applicable.
+
+<Note>
+  MSA Gauge R&R studies and SPC capability data are both required inputs to the PPAP submission package. The MSA study must demonstrate an acceptable %GRR for measurement systems used on special characteristics, and the SPC capability study must show Cpk ≥ 1.33 (or ≥ 1.67 for special characteristics) before the Part Submission Warrant (PSW) can be signed. Running the `msa-gage-rr-builder` and `spc-chart-builder` earlier in the program, during APQP Phase 3 and Phase 4, avoids late-stage PPAP holds.
+</Note>
+
+## Skill pairs
+
+<AccordionGroup>
+  <Accordion title="8d-problem-solving-builder + 8d-problem-solving-checklist-reviewer" icon="circle-dot" defaultOpen={false}>
+    Produces a complete 8D problem-solving report for warranty claims and customer complaints, structured around the eight disciplines with full traceability from containment through permanent corrective action.
+
+    **The eight disciplines**
+
+    <Steps>
+      <Step title="D1: Team formation">
+        Identify and document the cross-functional team with roles, responsibilities, and relevant expertise. Include supplier contacts if the root cause is sourcing-related.
+      </Step>
+      <Step title="D2: Problem description">
+        Define the problem quantitatively using Is / Is-Not analysis: what failed, where it was found, when it was detected, and how many units are affected.
+      </Step>
+      <Step title="D3: Interim containment action">
+        Implement immediate containment to prevent further escapes to the customer. Document containment verification method and effectiveness evidence.
+      </Step>
+      <Step title="D4: Root cause analysis">
+        Identify the root cause and escape point. The builder supports linking to a 5-Why or fishbone analysis as the RCA work product.
+      </Step>
+      <Step title="D5: Permanent corrective actions">
+        Define the permanent corrective actions (PCAs) that eliminate the root cause. Each PCA must have an owner and a target completion date.
+      </Step>
+      <Step title="D6: Implementation and validation">
+        Implement PCAs in production and validate their effectiveness through data — not assertion. Document before/after measurements.
+      </Step>
+      <Step title="D7: Prevent recurrence">
+        Update control plans, PFMEAs, work instructions, operator training, and design documentation to institutionalize the fix and prevent recurrence in similar processes or products.
+      </Step>
+      <Step title="D8: Team recognition">
+        Close the report, recognize team contributions, and capture lessons learned for the program knowledge base.
+      </Step>
+    </Steps>
+
+    **Trigger phrase:** "Build an 8D report for [customer complaint]"
+  </Accordion>
+
+  <Accordion title="5-why-builder + 5-why-checklist-reviewer" icon="magnifying-glass" defaultOpen={false}>
+    Produces a structured 5-Why root cause analysis, drilling five levels deep from the observed symptom to the systemic root cause.
+
+    The builder generates a causal chain with a why statement at each level, a verification note confirming the causal link, and an evidence reference where available. When the analysis reveals multiple causal branches at a single level, the builder documents each branch rather than forcing a single linear chain.
+
+    **Fishbone cross-reference:** The builder supports an optional cross-reference to a fishbone diagram when the root cause hypothesis spans multiple cause categories. This is useful when D4 of an 8D analysis produces a multi-factor root cause that requires structured category decomposition before the 5-Why drill-down.
+  </Accordion>
+
+  <Accordion title="fishbone-builder + fishbone-checklist-reviewer" icon="diagram-project" defaultOpen={false}>
+    Produces an Ishikawa cause-and-effect analysis using the automotive 6Ms framework, with an auto-generated Mermaid diagram.
+
+    **The 6Ms cause categories**
+
+    <Columns cols={2}>
+      <Card title="Man" icon="person">
+        Operator skill, training, fatigue, error rate, shift pattern, and human-factor contributors to the defect.
+      </Card>
+      <Card title="Machine" icon="gear">
+        Equipment condition, tooling wear, fixture accuracy, maintenance history, and machine capability.
+      </Card>
+      <Card title="Material" icon="box">
+        Raw material variation, incoming quality, supplier change, material certification gaps.
+      </Card>
+      <Card title="Method" icon="list-check">
+        Work instruction accuracy, process sequence, torque specification, cycle time pressure.
+      </Card>
+      <Card title="Measurement" icon="ruler">
+        Gauge calibration, measurement system error, inspector variability, sampling plan adequacy.
+      </Card>
+      <Card title="Mother Nature (Environment)" icon="temperature-half">
+        Temperature, humidity, vibration, contamination, and facility condition effects on the process.
+      </Card>
+    </Columns>
+
+    The auto-generated Mermaid diagram renders the cause-and-effect structure visually, with the effect (defect or problem statement) on the right and the six cause branches radiating left. Each branch shows contributing causes at the primary and secondary levels.
+  </Accordion>
+
+  <Accordion title="msa-gage-rr-builder + msa-gage-rr-checklist-reviewer" icon="ruler-combined" defaultOpen={false}>
+    Produces a Gauge Repeatability and Reproducibility (R&R) study per the AIAG MSA 4th edition, using ANOVA-based calculation for the most precise variance component decomposition.
+
+    **%GRR thresholds (AIAG MSA 4th edition)**
+
+    | %GRR result | AIAG classification | Action |
+    |-------------|--------------------|----|
+    | < 10% | Acceptable | Measurement system approved for production use |
+    | 10% – 30% | Conditionally acceptable | May be acceptable based on characteristic importance, cost of repair, and customer concurrence |
+    | > 30% | Unacceptable | Measurement system requires improvement before use on regulated characteristics |
+
+    The reviewer auto-verifies the calculated %GRR against these thresholds and flags any result in the 10–30% zone or above 30% as a finding with a recommended corrective action. The structured output includes variance components (equipment variation, appraiser variation, part-to-part variation), number of distinct categories (ndc), and a bias and linearity summary if included in the study design.
+
+    **Trigger phrase:** "Run a Gauge R&R for our [measurement system]"
+  </Accordion>
+
+  <Accordion title="spc-chart-builder + spc-chart-checklist-reviewer" icon="chart-line" defaultOpen={false}>
+    Produces Statistical Process Control charts with Cpk capability analysis and automated rule violation detection, using the AIAG SPC 2nd edition as the reference standard.
+
+    **Supported chart types**
+
+    | Chart type | When to use |
+    |------------|------------|
+    | X-bar / R | Subgroup size 2–10; most common in production |
+    | X-bar / S | Subgroup size > 10; better estimate of within-subgroup variation |
+    | Individuals / Moving Range (I/MR) | Subgroup size = 1; low-volume or destructive testing |
+
+    **Capability index**
+
+    The builder calculates Cpk (the process capability index accounting for process centering) and compares it to the target threshold. For PPAP, the minimum Cpk thresholds match AIAG PPAP 4th edition requirements:
+
+    - Standard characteristics: Cpk ≥ 1.33
+    - Special characteristics: Cpk ≥ 1.67
+
+    **Rule detection**
+
+    The reviewer checks for out-of-control signals using both Western Electric Rules and Nelson Rules. Detected rule violations are listed in the findings table with point number, rule violated, and recommended response per the applicable reaction plan.
+
+    <Tabs>
+      <Tab title="Western Electric Rules">
+        - 1 point beyond 3σ control limit
+        - 2 of 3 consecutive points beyond 2σ
+        - 4 of 5 consecutive points beyond 1σ
+        - 8 consecutive points on one side of the centerline
+      </Tab>
+      <Tab title="Nelson Rules">
+        All four Western Electric Rules plus: 6 consecutive points trending up or down, 15 consecutive points within 1σ of the centerline, 8 consecutive points with none within 1σ, and 14 alternating points up and down.
+      </Tab>
+    </Tabs>
+  </Accordion>
+</AccordionGroup>
+
+## Tool integration
+
+```mermaid
+flowchart TD
+    A[Customer complaint\nor warranty claim] --> B[8D Report D1–D8]
+    B --> C{Root cause\ncomplexity}
+    C -->|Single causal chain| D[5-Why Analysis]
+    C -->|Multi-factor| E[Fishbone Diagram\n6Ms]
+    D --> B
+    E --> B
+    F[MSA Gauge R&R\n%GRR verification] --> G[PPAP Package\nMSA required element]
+    H[SPC Chart\nCpk verification] --> G
+```
+
+The 8D, 5-Why, and fishbone tools are designed to work together for complex complaints where root cause is not immediately obvious. The MSA and SPC tools feed PPAP directly, making early-program measurement system qualification and capability baselining a prerequisite for smooth PPAP submission rather than a last-minute task.

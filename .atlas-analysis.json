@@ -1,0 +1,166 @@
+{
+  "projectType": "general",
+  "projectName": "Automotive Engineering Skills Suite",
+  "projectDescription": "A collection of 152 installable Claude skills (76 builder + 76 reviewer pairs) that automate structured deliverables across the automotive engineering lifecycle, covering ISO 26262 functional safety, ISO/SAE 21434 cybersecurity, ISO 21448 SOTIF, AIAG-VDA quality, Automotive SPICE, AUTOSAR, diagnostics, calibration, MBSE, SysML, and V&V.",
+  "theme": "maple",
+  "primaryColor": "#94cb04",
+  "lightColor": "#545454",
+  "darkColor": null,
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Documentation",
+        "groups": [
+          {
+            "group": "Get Started",
+            "pages": [
+              "introduction",
+              "quickstart",
+              "the-chain"
+            ]
+          },
+          {
+            "group": "Functional Safety (ISO 26262)",
+            "pages": [
+              "skills/iso26262/foundation",
+              "skills/iso26262/concept-phase",
+              "skills/iso26262/hw-lane",
+              "skills/iso26262/sw-lane",
+              "skills/iso26262/safety-case"
+            ]
+          },
+          {
+            "group": "Cybersecurity & SOTIF",
+            "pages": [
+              "skills/cybersecurity/iso21434-overview",
+              "skills/cybersecurity/tara-to-architecture",
+              "skills/cybersecurity/sotif-iso21448"
+            ]
+          },
+          {
+            "group": "Quality & Process",
+            "pages": [
+              "skills/quality/aiag-vda-overview",
+              "skills/quality/aspice",
+              "skills/quality/continuous-improvement"
+            ]
+          },
+          {
+            "group": "AUTOSAR & Diagnostics",
+            "pages": [
+              "skills/technical/autosar",
+              "skills/technical/diagnostics",
+              "skills/technical/communication-protocols",
+              "skills/technical/calibration"
+            ]
+          },
+          {
+            "group": "Systems Engineering",
+            "pages": [
+              "skills/systems/mbse-sysml",
+              "skills/systems/vv",
+              "skills/systems/program-management"
+            ]
+          },
+          {
+            "group": "Standards Reference",
+            "pages": [
+              "standards/overview",
+              "standards/common-patterns"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "keyFeatures": [
+    "152 installable .skill files (76 builder + 76 reviewer pairs)",
+    "Chained xlsx artifact contracts — upstream outputs feed downstream skills",
+    "Every builder paired with a confirmation reviewer with visual KPI dashboards",
+    "Coverage of ISO 26262, ISO/SAE 21434, ISO 21448, IATF 16949, Automotive SPICE, AUTOSAR",
+    "Communication protocol skills: DBC, LDF, ARXML, FlexRay, Automotive Ethernet",
+    "Diagnostics skills: UDS, DTC, CDD, ODX, AUTOSAR DEM",
+    "MBSE, SysML, V&V, and calibration (A2L/DCM) automation",
+    "Reviewer outputs include visual dashboards with KPI tiles, pie charts, and findings tables",
+    "Auto-verification of quantitative thresholds (FMEDA SPFM/LFM/PMHF, PPAP Cpk, Gauge R&R)",
+    "Chain-integrated program management (risk register, gate review, change impact)"
+  ],
+  "publicApiSurface": [
+    "item-definition-builder / item-def-checklist-reviewer",
+    "safety-plan-builder / safety-plan-checklist-reviewer",
+    "dia-builder / dia-checklist-reviewer",
+    "hara-builder / hara-checklist-reviewer",
+    "fsc-builder / fsc-checklist-reviewer",
+    "tsc-builder / tsc-checklist-reviewer",
+    "hw-safety-reqs-builder / hw-safety-reqs-checklist-reviewer",
+    "hw-architecture-builder / hw-architecture-checklist-reviewer",
+    "hsi-builder / hsi-checklist-reviewer",
+    "fmeda-builder / fmeda-checklist-reviewer",
+    "sw-arch-builder / sw-arch-checklist-reviewer",
+    "sw-sr-builder / sw-sr-checklist-reviewer",
+    "sw-fmea-builder / sw-fmea-checklist-reviewer",
+    "sw-hsis-builder / sw-hsis-checklist-reviewer",
+    "safety-case-builder / safety-case-checklist-reviewer",
+    "tara-builder / tara-checklist-reviewer",
+    "cs-goals-builder / cs-goals-checklist-reviewer",
+    "cs-concept-builder / cs-concept-checklist-reviewer",
+    "cs-architecture-builder / cs-architecture-checklist-reviewer",
+    "incident-response-plan-builder / incident-response-plan-checklist-reviewer",
+    "secure-coding-guidelines-builder / secure-coding-guidelines-checklist-reviewer",
+    "sotif-analysis-builder / sotif-analysis-checklist-reviewer",
+    "triggering-conditions-builder / triggering-conditions-checklist-reviewer",
+    "sotif-validation-strategy-builder / sotif-validation-strategy-checklist-reviewer",
+    "apqp-plan-builder / apqp-plan-checklist-reviewer",
+    "dfmea-builder / dfmea-checklist-reviewer",
+    "pfmea-builder / pfmea-checklist-reviewer",
+    "control-plan-builder / control-plan-checklist-reviewer",
+    "ppap-package-builder / ppap-checklist-reviewer",
+    "aspice-assessment-builder / aspice-assessment-checklist-reviewer",
+    "aspice-gap-analysis-builder / aspice-gap-analysis-checklist-reviewer",
+    "aspice-improvement-plan-builder / aspice-improvement-plan-checklist-reviewer",
+    "aspice-process-evidence-builder / aspice-process-evidence-checklist-reviewer",
+    "8d-problem-solving-builder / 8d-problem-solving-checklist-reviewer",
+    "5-why-builder / 5-why-checklist-reviewer",
+    "fishbone-builder / fishbone-checklist-reviewer",
+    "msa-gage-rr-builder / msa-gage-rr-checklist-reviewer",
+    "spc-chart-builder / spc-chart-checklist-reviewer",
+    "dbc-builder / dbc-checklist-reviewer",
+    "ldf-builder / ldf-checklist-reviewer",
+    "arxml-system-builder / arxml-system-checklist-reviewer",
+    "communication-matrix-builder / communication-matrix-checklist-reviewer",
+    "bus-load-analysis-builder / bus-load-analysis-checklist-reviewer",
+    "gateway-routing-builder / gateway-routing-checklist-reviewer",
+    "flexray-config-builder / flexray-config-checklist-reviewer",
+    "automotive-ethernet-builder / automotive-ethernet-checklist-reviewer",
+    "uds-services-builder / uds-services-checklist-reviewer",
+    "dtc-catalog-builder / dtc-catalog-checklist-reviewer",
+    "cdd-builder / cdd-checklist-reviewer",
+    "odx-builder / odx-checklist-reviewer",
+    "dem-config-builder / dem-config-checklist-reviewer",
+    "autosar-swc-builder / autosar-swc-checklist-reviewer",
+    "autosar-composition-builder / autosar-composition-checklist-reviewer",
+    "autosar-bsw-config-builder / autosar-bsw-config-checklist-reviewer",
+    "autosar-rte-mapping-builder / autosar-rte-mapping-checklist-reviewer",
+    "autosar-adaptive-app-builder / autosar-adaptive-app-checklist-reviewer",
+    "a2l-builder / a2l-checklist-reviewer",
+    "dcm-builder / dcm-checklist-reviewer",
+    "calibration-data-exchange-builder / calibration-data-exchange-checklist-reviewer",
+    "mbse-model-architecture-builder / mbse-model-architecture-checklist-reviewer",
+    "mbse-requirements-allocation-builder / mbse-requirements-allocation-checklist-reviewer",
+    "mbse-system-context-builder / mbse-system-context-checklist-reviewer",
+    "sysml-block-diagram-builder / sysml-block-diagram-checklist-reviewer",
+    "sysml-requirement-diagram-builder / sysml-requirement-diagram-checklist-reviewer",
+    "sysml-activity-diagram-builder / sysml-activity-diagram-checklist-reviewer",
+    "sysml-state-machine-builder / sysml-state-machine-checklist-reviewer",
+    "verification-plan-builder / verification-plan-checklist-reviewer",
+    "validation-plan-builder / validation-plan-checklist-reviewer",
+    "test-case-catalog-builder / test-case-catalog-checklist-reviewer",
+    "traceability-matrix-builder / traceability-matrix-checklist-reviewer",
+    "vv-execution-report-builder / vv-execution-report-checklist-reviewer",
+    "safety-program-risk-register-builder / safety-program-risk-register-checklist-reviewer",
+    "safety-gate-review-builder / safety-gate-review-checklist-reviewer",
+    "wp-status-rollup-builder / wp-status-rollup-checklist-reviewer",
+    "change-impact-analysis-builder / change-impact-analysis-checklist-reviewer",
+    "lessons-learned-builder / lessons-learned-checklist-reviewer"
+  ]
+}

@@ -1,0 +1,141 @@
+---
+title: 'UDS, DTC, ODX, CDD, and DEM Diagnostics Skills'
+description: 'Five builder and reviewer skill pairs for UDS service catalogs, DTC catalogs, CANdela databases, ODX files, and AUTOSAR DEM configuration.'
+---
+
+The diagnostics skills in this suite cover the complete on-board and off-board diagnostic engineering lifecycle, from defining UDS services and data identifiers through DTC catalog authoring, CANdela database generation, ODX format production, and AUTOSAR DEM configuration. Each skill pair follows the builder-then-reviewer pattern: the builder produces a structured artifact from your inputs, and the paired reviewer runs a confirmation-measures checklist against it and delivers a visual dashboard with KPI tiles, compliance scoring, and findings. Together the five pairs span ISO 14229-1, SAE J2012, ISO 22901-1, and AUTOSAR DEM.
+
+<AccordionGroup>
+  <Accordion title="uds-services-builder + uds-services-checklist-reviewer">
+    Produces a complete UDS service catalog for a named ECU, covering the full set of ISO 14229-1 services in scope for that ECU.
+
+    **Services covered**
+
+    | Service ID | Service name |
+    |-----------|-------------|
+    | 0x10 | DiagnosticSessionControl |
+    | 0x11 | ECUReset |
+    | 0x27 | SecurityAccess |
+    | 0x22 | ReadDataByIdentifier |
+    | 0x2E | WriteDataByIdentifier |
+    | 0x2F | InputOutputControlByIdentifier |
+    | 0x31 | RoutineControl |
+    | 0x34 / 0x35 / 0x36 / 0x37 | RequestDownload / RequestUpload / TransferData / RequestTransferExit |
+
+    **What the builder produces**
+    - DID (Data Identifier) table with data type, length, access session, and security level per DID
+    - RID (Routine Identifier) table with input/output parameters and supported sessions
+    - Security access level definitions with seed/key algorithm specifications
+    - Session state matrix mapping services to supported diagnostic sessions
+
+    **Trigger phrase**
+
+    ```text
+    Build a UDS service catalog for our [ECU name]
+    ```
+
+    **Standard:** ISO 14229-1
+  </Accordion>
+
+  <Accordion title="dtc-catalog-builder + dtc-catalog-checklist-reviewer">
+    Produces a DTC catalog in the standardized format required by ISO 14229 and SAE J2012, with full snapshot and extended data record definitions.
+
+    **What the builder produces**
+    - DTC table with fault code, fault description, functional group, and severity classification
+    - Snapshot (freeze frame) record definitions specifying which DIDs are captured at fault detection
+    - Extended data record definitions with aging counters, occurrence counters, and timestamps
+    - OBD diagnostic information including readiness group assignment and MIL illumination conditions
+
+    **Standards:** ISO 14229 / SAE J2012
+  </Accordion>
+
+  <Accordion title="cdd-builder + cdd-checklist-reviewer">
+    Produces a Vector CANdela Studio-compatible diagnostic database capturing the full diagnostic service tree for an ECU.
+
+    **What the builder produces**
+    - Diagnostic service tree structured for direct import into Vector CANdela Studio
+    - Service and sub-function hierarchy with request and response PDU definitions
+    - Automated CANdela-compatible output format, eliminating manual database authoring
+
+    **Trigger phrase**
+
+    ```text
+    Build a CANdela diagnostic database for [ECU name]
+    ```
+  </Accordion>
+
+  <Accordion title="odx-builder + odx-checklist-reviewer">
+    Produces an ODX (Open Diagnostic data eXchange) file per ISO 22901-1, covering both base variant and derived variant support with a full PDU library.
+
+    **What the builder produces**
+    - Base variant ODX with complete diagnostic layer hierarchy
+    - Derived variants for ECU variants that inherit and override base variant services
+    - PDU (Protocol Data Unit) library with parameter definitions, data object properties, and unit specifications
+    - Layer inheritance structure enabling tool-agnostic diagnostic data exchange
+
+    **Trigger phrase**
+
+    ```text
+    Generate ODX for our [ECU] based on [UDS catalog]
+    ```
+
+    **Standard:** ISO 22901-1
+  </Accordion>
+
+  <Accordion title="dem-config-builder + dem-config-checklist-reviewer">
+    Produces the AUTOSAR Diagnostic Event Manager (DEM) configuration artifact covering event debounce, healing, NvM storage, and OBD memory configuration.
+
+    **What the builder produces**
+    - Event catalog with DemEventId, DTC mapping, and functional group assignment
+    - Debounce algorithm configuration: counter-based (threshold/step) and time-based (passed/failed timers)
+    - Healing condition definitions with operation cycle and threshold parameters
+    - NvM storage configuration specifying which events are persisted and in which event memory
+    - OBD freeze frame and extended data configuration with readiness group assignment
+    - Event memory type assignment: primary memory, secondary memory, and OBD event memory
+
+    **Standard:** AUTOSAR DEM
+  </Accordion>
+</AccordionGroup>
+
+## Skill pair summary
+
+<CardGroup cols={2}>
+  <Card title="uds-services-builder" icon="list-check">
+    UDS service catalog with DIDs, RIDs, security access levels, and session matrix. Paired with `uds-services-checklist-reviewer`.
+  </Card>
+  <Card title="dtc-catalog-builder" icon="triangle-exclamation">
+    DTC catalog with snapshot records, extended data records, and OBD information. Paired with `dtc-catalog-checklist-reviewer`.
+  </Card>
+  <Card title="cdd-builder" icon="database">
+    Vector CANdela Studio diagnostic database with full service tree. Paired with `cdd-checklist-reviewer`.
+  </Card>
+  <Card title="odx-builder" icon="file-code">
+    ISO 22901-1 ODX with base/derived variants and PDU library. Paired with `odx-checklist-reviewer`.
+  </Card>
+  <Card title="dem-config-builder" icon="gear">
+    AUTOSAR DEM configuration with debounce, healing, NvM, and OBD event memory. Paired with `dem-config-checklist-reviewer`.
+  </Card>
+</CardGroup>
+
+## Recommended authoring sequence
+
+<Steps>
+  <Step title="Define UDS services">
+    Start with `uds-services-builder` to establish the service catalog, DIDs, RIDs, and security access levels for the ECU. This artifact is the upstream input for the DTC catalog and ODX builder.
+  </Step>
+  <Step title="Author the DTC catalog">
+    Use `dtc-catalog-builder` to define all fault codes, snapshot records, and extended data records. This feeds directly into the DEM configuration.
+  </Step>
+  <Step title="Generate the CANdela database">
+    Run `cdd-builder` to produce the Vector CANdela Studio import artifact from the UDS service catalog.
+  </Step>
+  <Step title="Produce the ODX file">
+    Use `odx-builder` with the UDS catalog as input to generate the tool-agnostic ISO 22901-1 ODX file with base and derived variants.
+  </Step>
+  <Step title="Configure the DEM">
+    Run `dem-config-builder` with the DTC catalog to produce the AUTOSAR DEM configuration, including debounce algorithms and NvM storage assignments.
+  </Step>
+  <Step title="Review each artifact">
+    Each builder output is reviewed by its paired checklist reviewer, which produces a visual dashboard with KPI tiles, a compliance bar, and a findings table.
+  </Step>
+</Steps>

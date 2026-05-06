@@ -1,0 +1,180 @@
+---
+title: "Common Output Patterns Across All Suite Skills"
+description: "Builder and reviewer skills share consistent conventions for file format, styling, dashboards, thresholds, and trigger phrasing across all 152 skills."
+---
+
+Every skill in the suite — whether it produces a HARA, a DBC file, an ODX package, or a PPAP submission — follows the same structural conventions. These conventions are not cosmetic: they make the chain work. A downstream reviewer can parse any upstream builder's output without configuration because column names, color codes, and worksheet layouts are fixed by design. Understanding these patterns tells you what to expect from any skill before you install it.
+
+## Builder output conventions
+
+All builder skills produce structured `.xlsx` files as their primary output artifact. No skill produces a PDF, Word document, or plain text file as its deliverable — the xlsx format is the stable file-format contract that downstream skills consume.
+
+**Styling palette:** Every worksheet uses the NAVY/Calibri styling palette. Headers use a navy background with white Calibri text. Data rows alternate between white and a light gray. Column widths are auto-fitted to content at generation time.
+
+**ASIL color coding** is applied consistently to any cell, row, or flag that carries an ASIL classification:
+
+| ASIL level | Cell color |
+|------------|------------|
+| QM | Green |
+| ASIL A | Yellow |
+| ASIL B | Orange |
+| ASIL C | Red |
+| ASIL D | Dark red |
+
+**CAL color coding** for cybersecurity skills mirrors the ASIL palette: CAL 1 maps to yellow, CAL 2 to orange, CAL 3 to red, CAL 4 to dark red, and no CAL to green.
+
+**Column naming** is consistent across related skills. Safety requirement ID columns are always `Req_ID`. ASIL columns are always `ASIL`. Verification method columns are always `Verification_Method`. This predictability is what allows downstream skills to consume upstream outputs by column name rather than by position.
+
+## Reviewer output conventions
+
+Every reviewer skill produces a visual dashboard as the **first worksheet** of its output file. The dashboard is always generated before the detailed findings and checklist worksheets. Reviewers never modify the source builder artifact — the source file is read-only input.
+
+### Dashboard layout
+
+<Steps>
+  <Step title="KPI tiles">
+    Key metrics are displayed as prominent tiles at the top of the dashboard. Examples: "ASIL D requirements: 12", "Open findings: 3", "Overall compliance: 87%". Tiles use color coding to indicate status (green for within threshold, amber for marginal, red for failing).
+  </Step>
+  <Step title="Compliance pie chart">
+    A pie chart showing the pass / fail / warning distribution across all checklist items evaluated in the review. This gives an immediate visual read of overall artifact health.
+  </Step>
+  <Step title="Section-by-section compliance bar chart">
+    A horizontal bar chart showing the pass rate per checklist section (e.g., "Hazard identification", "ASIL assignment", "Safe state definition"). Identifies which sections have the most findings.
+  </Step>
+  <Step title="Stacked rating breakdown">
+    A stacked bar chart breaking down checklist results by rating category (pass / warning / fail) for each section. This is more granular than the compliance bar chart and shows the mix of severity within each section.
+  </Step>
+  <Step title="Findings table">
+    A structured table of all gaps and issues identified during the review. Every row contains:
+
+    | Column | Description |
+    |--------|-------------|
+    | Finding ID | Unique ID in format `F-001`, `F-002`, etc. |
+    | Section | Checklist section or clause reference |
+    | Severity | Critical / Major / Minor / Observation |
+    | Description | Precise description of the gap |
+    | Recommended Action | Specific corrective action for the builder to address |
+  </Step>
+</Steps>
+
+<Warning>
+Reviewers never write back to the source artifact. All findings, corrections, and recommendations go exclusively into the reviewer's output file under "Recommended Actions". The builder output is treated as immutable input.
+</Warning>
+
+## Auto-verification thresholds
+
+Many reviewers perform quantitative checks against normative thresholds in addition to qualitative checklist reviews. These checks are automatic — the reviewer computes the metric from the builder's data and flags any breach. The thresholds are not configurable; they are the normative values from the governing standard.
+
+<AccordionGroup>
+  <Accordion title="FMEDA thresholds (ISO 26262 Part 5)">
+    The FMEDA reviewer auto-verifies SPFM, LFM, and PMHF for each safety goal against the per-ASIL targets from ISO 26262-5 Table 4 and Table 9.
+
+    | ASIL | SPFM target | LFM target | PMHF target |
+    |------|-------------|------------|-------------|
+    | ASIL A | ≥ 60% | ≥ 60% | < 10⁻⁸ /hr |
+    | ASIL B | ≥ 90% | ≥ 60% | < 10⁻⁸ /hr |
+    | ASIL C | ≥ 97% | ≥ 80% | < 10⁻⁸ /hr |
+    | ASIL D | ≥ 99% | ≥ 90% | < 10⁻⁹ /hr |
+
+    Any safety goal that does not meet its SPFM, LFM, or PMHF target is raised as a Critical finding.
+  </Accordion>
+  <Accordion title="PPAP and SPC Cpk thresholds (AIAG PPAP 4th Edition / AIAG SPC 2nd Edition)">
+    The PPAP reviewer and SPC reviewer both auto-verify process capability index Cpk against the AIAG thresholds:
+
+    | Characteristic type | Cpk threshold |
+    |--------------------|---------------|
+    | Standard | ≥ 1.33 |
+    | Special (Safety / Critical) | ≥ 1.67 |
+
+    Characteristics below threshold are raised as Critical findings. The characteristic type (standard vs. special) is read from the builder output's `Characteristic_Type` column.
+  </Accordion>
+  <Accordion title="MSA Gauge R&R thresholds (AIAG MSA 4th Edition)">
+    The MSA reviewer auto-verifies %GRR (percentage of total variation attributable to the measurement system) against the AIAG 4th edition criteria:
+
+    | %GRR range | Verdict |
+    |-----------|---------|
+    | < 10% | Acceptable |
+    | 10% – 30% | Marginal — may be acceptable based on application importance |
+    | > 30% | Unacceptable |
+
+    A %GRR above 30% is a Critical finding. A %GRR between 10% and 30% is a Warning finding with a note that acceptance depends on characteristic importance and cost of improvement.
+  </Accordion>
+  <Accordion title="SW FMEA residual risk vs. ASIL threshold (ISO 26262 Part 6)">
+    The SW FMEA reviewer classifies qualitative residual risk per the ASIL of the associated safety goal. Residual risk must be at or below the negligible threshold for the assigned ASIL. The definition of "negligible" is ASIL-dependent: what is acceptable residual risk for ASIL A is not acceptable for ASIL D.
+  </Accordion>
+</AccordionGroup>
+
+## Triggering phrase conventions
+
+Each skill declares its triggering description in its frontmatter. The agent matches user phrasing to the correct skill based on this description — no explicit skill name is required. The triggering descriptions follow consistent patterns across the suite, which makes it easier to predict how to invoke any skill.
+
+**Common trigger patterns by intent:**
+
+| Pattern | Example phrase |
+|---------|----------------|
+| `"Build a [artifact] for [system/project]..."` | "Build a HARA for a new ECU project — Electronic Stability Control" |
+| `"Generate a [artifact] from [upstream artifact]..."` | "Generate a FSC from the HARA I just uploaded" |
+| `"Run a [analysis type] for [scope]..."` | "Run a FMEDA for the power management IC, ASIL D" |
+| `"Create [artifact name] for [context]..."` | "Create a TARA for the telematics gateway" |
+
+**Trigger phrases by skill category:**
+
+<Tabs>
+  <Tab title="Safety">
+    | Skill | Example trigger |
+    |-------|----------------|
+    | Item definition builder | "Build an item definition for [system name]" |
+    | Safety plan builder | "Create a safety plan for [project]" |
+    | HARA builder | "Build a HARA for [system] — [function description]" |
+    | FSC builder | "Generate a FSC from the HARA for [safety goal]" |
+    | TSC builder | "Generate a TSC from the FSC for [system]" |
+    | FMEDA builder | "Run a FMEDA for [component], [ASIL level]" |
+    | SW FMEA builder | "Build a SW FMEA for [software component]" |
+    | Safety case builder | "Build a safety case pulling evidence from my uploaded artifacts" |
+  </Tab>
+  <Tab title="Cybersecurity">
+    | Skill | Example trigger |
+    |-------|----------------|
+    | TARA builder | "Build a TARA for [system/component]" |
+    | CS goals builder | "Generate cybersecurity goals from the TARA for [system]" |
+    | CS concept builder | "Create a cybersecurity concept for [system]" |
+    | CS architecture builder | "Build a cybersecurity architecture for [system]" |
+    | Incident response plan builder | "Create an incident response plan for [OEM/Tier-1]" |
+    | Secure coding guidelines builder | "Generate secure coding guidelines for [project/platform]" |
+  </Tab>
+  <Tab title="Quality">
+    | Skill | Example trigger |
+    |-------|----------------|
+    | APQP plan builder | "Build an APQP plan for [product/project]" |
+    | DFMEA builder | "Create a DFMEA for [component/assembly]" |
+    | PFMEA builder | "Build a PFMEA for [process/line]" |
+    | Control plan builder | "Generate a control plan for [part/process]" |
+    | PPAP package builder | "Build a PPAP package for [part number]" |
+    | MSA Gauge R&R builder | "Run a Gauge R&R for [measurement system]" |
+    | SPC chart builder | "Build an SPC chart for [characteristic/process]" |
+  </Tab>
+  <Tab title="Communication">
+    | Skill | Example trigger |
+    |-------|----------------|
+    | DBC builder | "Build a DBC for [network/ECU cluster]" |
+    | LDF builder | "Create an LDF for [LIN cluster]" |
+    | ARXML system builder | "Generate an ARXML system extract for [system]" |
+    | Communication matrix builder | "Build a K-Matrix for [vehicle program]" |
+    | Bus load analysis builder | "Run a bus load analysis for [network]" |
+    | FlexRay config builder | "Build a FlexRay cluster config for [system]" |
+    | Automotive Ethernet builder | "Create an Automotive Ethernet config for [system]" |
+  </Tab>
+  <Tab title="Diagnostics & AUTOSAR">
+    | Skill | Example trigger |
+    |-------|----------------|
+    | UDS services builder | "Build a UDS service catalog for [ECU]" |
+    | DTC catalog builder | "Create a DTC catalog for [ECU/system]" |
+    | ODX builder | "Generate an ODX file for [ECU]" |
+    | AUTOSAR SWC builder | "Build an AUTOSAR SWC for [component]" |
+    | AUTOSAR Adaptive app builder | "Create an AUTOSAR Adaptive app for [service/application]" |
+  </Tab>
+</Tabs>
+
+<Tip>
+You do not need to know the exact skill name. Phrase your request naturally using the intent patterns above and the agent will match the correct builder or reviewer skill automatically based on the triggering descriptions in each skill's frontmatter.
+</Tip>

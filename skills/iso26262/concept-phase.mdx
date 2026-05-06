@@ -1,0 +1,85 @@
+---
+title: "ISO 26262 Concept Phase Skills: HARA, FSC, and TSC"
+description: "Three builder/reviewer skill pairs covering hazard analysis, functional safety concept, and technical safety concept for ISO 26262 concept phase deliverables."
+---
+
+The ISO 26262 concept phase converts the Item Definition into a graded set of safety goals and derives the architectural requirements — both functional and technical — that will govern every downstream hardware and software lane. Three skill pairs cover this phase in sequence: the HARA assigns ASILs to hazardous events, the FSC translates safety goals into functional safety requirements with supporting fault trees, and the TSC allocates those requirements to hardware and software subsystems and produces the hardware-software interface scaffold. Each pair is designed so the builder output is the direct input contract for the next builder in the chain.
+
+<AccordionGroup>
+  <Accordion title="hara-builder + hara-checklist-reviewer" icon="triangle-exclamation">
+    **Standard reference:** ISO 26262-3 §6–7
+
+    The `hara-builder` constructs a complete Hazard Analysis and Risk Assessment using a systematic Cartesian expansion across functions, malfunction guide words, and operational environments. It applies all 14 malfunction guide words defined in the suite and produces ASIL assignments for every hazardous event. The `hara-checklist-reviewer` verifies coverage, rating rationale, and normative compliance, returning a visual dashboard with ASIL distribution charts and a findings table.
+
+    **Trigger phrase**
+
+    ```text
+    Build a HARA for a new ECU project — Electronic Stability Control
+    ```
+
+    **Inputs**
+    - Item Definition artifact (or function list plus operational scenario description)
+    - System name and operating environments
+
+    **Outputs**
+    - Cartesian hazard matrix: function × malfunction guide word × environment
+    - Severity (S), Controllability (C), and Exposure (E) ratings with rationale for each hazardous event
+    - ASIL assignment (QM through ASIL D) per safety goal
+    - Safety goal statements with safe state and FTTI estimates
+    - Structured xlsx artifact with all HARA tables per ISO 26262-3 §6–7
+  </Accordion>
+
+  <Accordion title="fsc-builder + fsc-checklist-reviewer" icon="sitemap">
+    **Standard reference:** ISO 26262-3 §8
+
+    The `fsc-builder` derives the Functional Safety Concept from the HARA safety goals. For each safety goal it constructs a fault tree analysis, renders a visual fault tree, derives Functional Safety Requirements (FSRs), and applies ASIL decomposition where appropriate. The `fsc-checklist-reviewer` verifies FSR completeness, traceability back to safety goals, and correct application of ASIL decomposition rules.
+
+    **Trigger phrase**
+
+    ```text
+    Generate an FSC from our HARA for [safety goal]
+    ```
+
+    **Inputs**
+    - HARA artifact with safety goals and ASIL assignments
+    - Preliminary system architecture sketch (optional — builder derives a functional partition if omitted)
+
+    **Outputs**
+    - Fault Tree Analysis (FTA) per safety goal with top event, intermediate events, and basic events
+    - Visual fault tree rendering (draw.io-compatible)
+    - Functional Safety Requirements (FSRs) derived from each safety goal
+    - ASIL decomposition proposals with independence rationale where ASIL splitting is applied
+    - FSR-to-safety-goal traceability matrix
+    - Structured xlsx artifact with all FSC tables per ISO 26262-3 §8
+  </Accordion>
+
+  <Accordion title="tsc-builder + tsc-checklist-reviewer" icon="microchip">
+    **Standard reference:** ISO 26262-4 §6–7
+
+    The `tsc-builder` translates the Functional Safety Concept into a Technical Safety Concept covering the complete system-level architecture. It derives HW Technical Safety Requirements (HW-TSRs) and SW Technical Safety Requirements (SW-TSRs), allocates safety mechanisms, produces a system-level FMEA, performs Dependent Failure Analysis (DFA), and generates a scaffold for the Hardware-Software Interface specification. The output draw.io architecture diagram shows safety mechanism allocation across subsystems. The `tsc-checklist-reviewer` verifies TSR coverage, DFA depth, and HSI completeness.
+
+    **Trigger phrase**
+
+    ```text
+    Build a TSC from our FSC for the [system]
+    ```
+
+    **Inputs**
+    - FSC artifact with FSRs and ASIL assignments
+    - System architecture description (block-level: ECU, sensors, actuators, communication buses)
+
+    **Outputs**
+    - HW-TSR list with ASIL tags and allocation to hardware elements
+    - SW-TSR list with ASIL tags and allocation to software partitions
+    - Safety mechanism allocation table (e.g., watchdog, ECC, CRC, plausibility monitoring)
+    - System FMEA covering element failures and their safety mechanism coverage
+    - Dependent Failure Analysis (DFA) identifying common cause and cascading failure paths
+    - HW-SW Interface scaffold (signal list, timing constraints, error notification protocol)
+    - draw.io-compatible architecture diagram with safety mechanism overlays
+    - Structured xlsx artifact with all TSC tables per ISO 26262-4 §6–7
+  </Accordion>
+</AccordionGroup>
+
+<Note>
+  ASIL decomposition — splitting a single ASIL D requirement into two independent ASIL B requirements, for example — is supported by the `fsc-builder` and propagated through the `tsc-builder`. When decomposition is applied, both the FSC and TSC artifacts record the independence argument that justifies the split. Reviewers flag any decomposition claim that lacks a documented independence rationale, since this is a common audit finding.
+</Note>

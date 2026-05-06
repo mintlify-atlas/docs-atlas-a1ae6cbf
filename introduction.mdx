@@ -1,0 +1,81 @@
+---
+title: "Automotive Engineering Skills Suite: Overview"
+description: "152 installable Claude skills — 76 builder and 76 reviewer pairs — covering ISO 26262, cybersecurity, SOTIF, AIAG-VDA, ASPICE, AUTOSAR, and diagnostics."
+---
+
+The Automotive Engineering Skills Suite is a curated collection of 152 installable `.skill` files for Claude that automate the structured deliverables required across the automotive engineering lifecycle. Every artifact-producing builder skill is paired with a confirmation reviewer skill, forming a chain where each phase produces a stable xlsx output consumed by the next. The result is a consistent, auditable, and interconnected set of engineering artifacts — from early concept through safety case capstone — without the hand-editing overhead that plagues conventional automotive programs.
+
+## Why this suite exists
+
+Every automotive program ships an avalanche of structured deliverables. Most teams maintain them in xlsx files, painstakingly hand-edited, with low audit-trail consistency and high re-keying overhead between phases. Standards like ISO 26262, ISO/SAE 21434, and AIAG-VDA each demand precise, traceable documentation that flows from one lifecycle phase into the next. A gap or inconsistency in a HARA ripples into a flawed Functional Safety Concept, which in turn compromises the Technical Safety Concept, the FMEDA, and ultimately the Safety Case argument.
+
+This suite addresses that problem by turning each phase into a builder + reviewer pair connected by stable file-format contracts.
+
+## The builder and reviewer pattern
+
+Every skill in the suite follows a consistent two-role architecture:
+
+- The **builder** receives a JSON input plus any upstream xlsx artifact, then produces a standards-compliant xlsx deliverable structured and styled for direct use in automotive programs.
+- The **reviewer** receives the builder's xlsx output, runs a confirmation-measures checklist against the relevant standard, and produces a visual dashboard with KPI tiles, a compliance bar, a stacked rating breakdown by section, and a findings table.
+
+Reviewers never modify the source artifact. Any gap identified during review is captured in a Recommended Actions section, preserving the integrity of the reviewed document while giving the engineering team clear remediation guidance.
+
+## Disciplines covered
+
+<CardGroup cols={2}>
+  <Card title="ISO 26262 Functional Safety" icon="shield-halved" href="/skills/iso26262/foundation">
+    Concept through safety case — Item Definition, HARA, FSC, TSC, HW and SW lanes (safety requirements, architecture, FMEA, FMEDA, HSI), and GSN-style Safety Case capstone.
+  </Card>
+  <Card title="ISO/SAE 21434 Cybersecurity" icon="lock" href="/skills/cybersecurity/iso21434-overview">
+    TARA with STRIDE coverage, Cybersecurity Goals with CAL assignment, concept, architecture with cryptographic inventory, Incident Response Plan, and Secure Coding Guidelines.
+  </Card>
+  <Card title="ISO 21448 SOTIF" icon="eye" href="/skills/cybersecurity/sotif-iso21448">
+    ADAS and AV-specific analysis covering ODD, performance limitations, triggering condition taxonomy, and real-world / simulation / proving-ground validation strategy.
+  </Card>
+  <Card title="AIAG-VDA Quality" icon="circle-check" href="/skills/quality/aiag-vda-overview">
+    5-phase APQP plan, DFMEA and PFMEA per the 2019 handbook (Action Priority replaces RPN), Control Plan, and 18-element PPAP submission with PSW.
+  </Card>
+  <Card title="Automotive SPICE" icon="chart-line" href="/skills/quality/aspice">
+    PAM 3.1 / 4.0 per-process Capability Level assessment, gap analysis with severity classification, improvement roadmap, and process evidence packages.
+  </Card>
+  <Card title="AUTOSAR" icon="microchip" href="/skills/technical/autosar">
+    Classic SWC, Composition, BSW configuration, RTE mapping, and Adaptive application with ara::com / ara::exec service and machine manifests.
+  </Card>
+  <Card title="Diagnostics" icon="stethoscope" href="/skills/technical/diagnostics">
+    UDS service catalog per ISO 14229-1, DTC catalog per SAE J2012, Vector CANdela database, ODX per ISO 22901-1, and AUTOSAR DEM configuration.
+  </Card>
+  <Card title="Communication Protocols" icon="network-wired" href="/skills/technical/communication-protocols">
+    DBC, LDF, ARXML system extract, K-Matrix, bus load analysis, gateway routing, FlexRay cluster configuration, and Automotive Ethernet with SOME/IP, AVB, and TSN.
+  </Card>
+  <Card title="Calibration" icon="sliders" href="/skills/technical/calibration">
+    A2L per ASAM MCD-2 MC v1.7, ETAS DCM dataset, and OEM-to-Tier-1 calibration ownership and exchange agreement.
+  </Card>
+  <Card title="MBSE and SysML" icon="diagram-project" href="/skills/systems/mbse-sysml">
+    ARCADIA-style model architecture (operational / system / logical / physical layers), requirements allocation, system context, and SysML BDD, IBD, requirement, activity, and state machine diagrams.
+  </Card>
+  <Card title="Verification and Validation" icon="circle-check" href="/skills/systems/vv">
+    Verification Plan per IEEE 1012, Validation Plan per ISO 26262-4, test case catalog with traceability, bidirectional RTM, and V&V execution report with residual risk acceptance.
+  </Card>
+  <Card title="Continuous Improvement" icon="arrow-trend-up" href="/skills/quality/continuous-improvement">
+    8D problem solving, 5-Why root cause analysis, Ishikawa fishbone with auto-Mermaid diagram, MSA Gauge R&R per AIAG 4th edition, and SPC with Cpk and Western Electric rules.
+  </Card>
+</CardGroup>
+
+## Standards covered
+
+The suite covers the full breadth of automotive and systems engineering standards:
+
+<AccordionGroup>
+  <Accordion title="Functional safety and cybersecurity">
+    ISO 26262:2018 · ISO/SAE 21434:2021 · ISO 21448:2022 · UN R155 · UN R156 · CERT C Secure Coding · MISRA C:2012 + Amendment 1 · AUTOSAR C++14
+  </Accordion>
+  <Accordion title="Quality and process">
+    IATF 16949:2016 · AIAG APQP 2nd edition · AIAG-VDA FMEA Handbook 2019 · AIAG PPAP 4th edition · AIAG MSA 4th edition · AIAG SPC 2nd edition · AIAG Control Plan · Automotive SPICE PAM 3.1 / 4.0
+  </Accordion>
+  <Accordion title="Architecture and communication">
+    AUTOSAR Classic R22-11 · AUTOSAR Adaptive R22-11 · ISO 14229-1 (UDS) · SAE J2012 (DTCs) · ISO 22901-1 (ODX) · ISO 11898 (CAN) · ISO 17987 (LIN) · ISO 17458 (FlexRay) · IEEE 100BASE-T1 / 1000BASE-T1 · ASAM MCD-2 MC (A2L)
+  </Accordion>
+  <Accordion title="Systems engineering">
+    OMG SysML 1.6 / 2.0 · INCOSE Systems Engineering Handbook · IEEE 1012 (V&V)
+  </Accordion>
+</AccordionGroup>

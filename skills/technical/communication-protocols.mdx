@@ -1,0 +1,158 @@
+---
+title: 'CAN, LIN, FlexRay, and Ethernet Protocol Skills'
+description: 'Eight builder and reviewer skill pairs for DBC, LDF, ARXML, K-Matrix, bus load analysis, gateway routing, FlexRay, and Automotive Ethernet artifacts.'
+---
+
+The communication protocol skills in this suite cover every major in-vehicle network type used in modern ECU development, from classical CAN and LIN through FlexRay and Automotive Ethernet. The eight skill pairs produce the structured database, matrix, configuration, and analysis artifacts that network architects, integration engineers, and gateway designers work with daily. Each pair follows the standard builder-then-reviewer chain: the builder produces the artifact, and the paired reviewer runs a confirmation-measures checklist and delivers a visual dashboard with KPI tiles, utilization charts, and findings tables.
+
+<AccordionGroup>
+  <Accordion title="dbc-builder + dbc-checklist-reviewer">
+    Produces a Vector DBC (CAN Database) file defining the full message and signal set for a named CAN network.
+
+    **What the builder produces**
+    - Message definitions with CAN ID, DLC, and transmitting ECU node
+    - Signal definitions with start bit, length, byte order (Motorola/Intel), value type (unsigned/signed), factor, offset, and unit
+    - ECU node declarations with transmit and receive assignments
+    - Multiplexed signal groups with multiplexer ID definitions
+
+    **Trigger phrase**
+
+    ```text
+    Build a DBC file for the [network name] CAN network
+    ```
+  </Accordion>
+
+  <Accordion title="ldf-builder + ldf-checklist-reviewer">
+    Produces a LIN Description File (LDF) per ISO 17987 / LIN 2.2A for a named LIN cluster.
+
+    **What the builder produces**
+    - LIN cluster header with protocol version, channel speed, and channel name
+    - Master and slave node definitions with time budget and jitter parameters
+    - Frame definitions with PDU layout and signal assignments
+    - Signal encoding types with logical values and physical conversion
+    - Schedule table definitions with frame slots and schedule entries
+
+    **Standards:** ISO 17987 / LIN 2.2A
+  </Accordion>
+
+  <Accordion title="arxml-system-builder + arxml-system-checklist-reviewer">
+    Produces an AUTOSAR system extract in ARXML format, capturing the ECU topology, system signal mappings, and communication stack configuration for a vehicle network.
+
+    **What the builder produces**
+    - ECU instance declarations with communication controllers and port connectors
+    - System signal mapping connecting I-Signals to system signals across the network
+    - Communication stack configuration (ComConfig, PduR routing paths, CanIf, LinIf)
+    - Port interface assignments linking SWC ports to system signals
+  </Accordion>
+
+  <Accordion title="communication-matrix-builder + communication-matrix-checklist-reviewer">
+    Produces a K-Matrix (Signal/Message/Frame matrix) covering all bus types in a vehicle network architecture.
+
+    **What the builder produces**
+    - Multi-bus signal matrix spanning CAN, CAN FD, LIN, FlexRay, and Automotive Ethernet
+    - Signal routing table with source and destination ECU assignments
+    - Transmission mode specification: cyclic, event-driven, or mixed
+    - Cycle time, offset, and timeout values per signal and frame
+
+    **Trigger phrase**
+
+    ```text
+    Build a communication matrix for [vehicle program] covering [list of buses]
+    ```
+  </Accordion>
+
+  <Accordion title="bus-load-analysis-builder + bus-load-analysis-checklist-reviewer">
+    Produces a bus load analysis report calculating bandwidth utilization across a CAN or CAN FD network, including fault-injection scenarios.
+
+    **What the builder produces**
+    - Frame-by-frame bandwidth contribution table with cycle time and bit length
+    - Worst-case and average bus load percentages across all defined cycles
+    - Fault-injection scenario analysis: error frame injection and babbling node load impact
+    - Utilization chart data for integration into program review dashboards
+
+    **Trigger phrase**
+
+    ```text
+    Run a bus load analysis on our [network] DBC
+    ```
+  </Accordion>
+
+  <Accordion title="gateway-routing-builder + gateway-routing-checklist-reviewer">
+    Produces a gateway routing specification for a central gateway ECU handling cross-bus signal, PDU, and frame routing.
+
+    **What the builder produces**
+    - Signal and PDU routing table with source bus, destination bus, and routing path identifiers
+    - End-to-end latency analysis with budget allocation per signal class
+    - Security filtering rules for CAN-to-Ethernet gateway paths, including firewall policy definitions
+    - Routing mode definitions: direct, translated, and aggregated
+  </Accordion>
+
+  <Accordion title="flexray-config-builder + flexray-config-checklist-reviewer">
+    Produces a FlexRay cluster configuration per ISO 17458, covering both the static and dynamic communication segments.
+
+    **What the builder produces**
+    - Cluster parameters: bus data rate (BDR), cluster drift damping (CDP), collision avoidance symbol (CAS)
+    - Static segment: slot scheduling with frame ID assignment, minislot duration, and cycle time
+    - Dynamic segment: minislot action point offset and maximum dynamic payload length
+    - Node configuration: key slot assignment, wakeup channel, and startup parameters
+
+    **Standard:** ISO 17458
+  </Accordion>
+
+  <Accordion title="automotive-ethernet-builder + automotive-ethernet-checklist-reviewer">
+    Produces an Automotive Ethernet network configuration covering physical layer, service-oriented middleware, bridging, and time-sensitive networking.
+
+    **What the builder produces**
+    - Physical layer specification for 100BASE-T1 and 1000BASE-T1 links with ECU port assignments
+    - SOME/IP service definition: service ID, method ID, event group ID, and serialization parameters
+    - SOME/IP-SD (Service Discovery) configuration with find/offer timing and multicast group assignments
+    - AVB (Audio Video Bridging) stream reservation and class definitions
+    - TSN configuration: Credit-Based Shaper (CBS) parameters and Time-Aware Shaper (TAS) gate control lists
+    - VLAN configuration with VID assignments and 802.1Q priority tagging per traffic class
+
+    **Trigger phrase**
+
+    ```text
+    Build an Automotive Ethernet config for [ECU] on [network segment]
+    ```
+  </Accordion>
+</AccordionGroup>
+
+## Skill pair summary
+
+<CardGroup cols={2}>
+  <Card title="dbc-builder" icon="network-wired">
+    Vector DBC with messages, signals, ECU nodes, and multiplexed groups. Paired with `dbc-checklist-reviewer`.
+  </Card>
+  <Card title="ldf-builder" icon="signal">
+    LIN Description File with schedules, frames, signals, and node config. Paired with `ldf-checklist-reviewer`.
+  </Card>
+  <Card title="arxml-system-builder" icon="diagram-project">
+    AUTOSAR system extract with ECU instances, signal mapping, and comm stack. Paired with `arxml-system-checklist-reviewer`.
+  </Card>
+  <Card title="communication-matrix-builder" icon="table-cells">
+    K-Matrix across CAN, CAN FD, LIN, FlexRay, and Ethernet. Paired with `communication-matrix-checklist-reviewer`.
+  </Card>
+  <Card title="bus-load-analysis-builder" icon="chart-bar">
+    CAN/CAN FD bandwidth utilization with fault-injection scenarios. Paired with `bus-load-analysis-checklist-reviewer`.
+  </Card>
+  <Card title="gateway-routing-builder" icon="shuffle">
+    Cross-bus routing with latency analysis and security filtering. Paired with `gateway-routing-checklist-reviewer`.
+  </Card>
+  <Card title="flexray-config-builder" icon="clock">
+    FlexRay cluster config with static and dynamic segment scheduling. Paired with `flexray-config-checklist-reviewer`.
+  </Card>
+  <Card title="automotive-ethernet-builder" icon="network-wired">
+    100BASE-T1/1000BASE-T1 with SOME/IP, AVB, TSN, and VLAN. Paired with `automotive-ethernet-checklist-reviewer`.
+  </Card>
+</CardGroup>
+
+## Standards reference
+
+| Skill | Standard |
+|-------|---------|
+| `dbc-builder` | ISO 11898 (CAN) |
+| `ldf-builder` | ISO 17987 / LIN 2.2A |
+| `arxml-system-builder` | AUTOSAR Classic R22-11 |
+| `flexray-config-builder` | ISO 17458 |
+| `automotive-ethernet-builder` | IEEE 100BASE-T1 / 1000BASE-T1 |

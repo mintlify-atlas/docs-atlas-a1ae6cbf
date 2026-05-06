@@ -1,133 +1,83 @@
 ---
-title: "Introduction"
-description: "Welcome to the new home for your documentation"
-icon: 'star'
+title: "Automotive Engineering Skills Suite"
+description: "152 installable Claude skills for ISO 26262, cybersecurity, AUTOSAR, quality, diagnostics, and systems engineering — every builder paired with a reviewer."
 ---
 
-## Setting up
+The Automotive Engineering Skills Suite provides 152 installable `.skill` files for Claude — 76 builder skills and 76 matching reviewer skills — that automate the structured deliverables required across the automotive engineering lifecycle. Each skill produces a standards-compliant xlsx artifact; reviewers produce visual KPI dashboards with compliance findings. Skills chain together via stable file-format contracts, so upstream outputs automatically feed downstream phases.
 
-Get your documentation site up and running in minutes.
-
-<Card
-  title="Start here"
-  icon="rocket"
-  href="/quickstart"
-  horizontal
->
-  Follow our three step quickstart guide.
-</Card>
-
-## Make it yours
-
-Design a docs site that looks great and empowers your users.
-
-<Columns cols={2}>
-  <Card
-    title="Edit locally"
-    icon="pen-to-square"
-    href="/development"
-  >
-    Edit your docs locally and preview them in real time.
+<CardGroup cols={2}>
+  <Card title="Quickstart" icon="rocket" href="/quickstart">
+    Install your first skill and trigger it with natural language in minutes.
   </Card>
-  <Card
-    title="Customize your site"
-    icon="palette"
-    href="/essentials/settings"
-  >
-    Customize the design and colors of your site to match your brand.
+  <Card title="How the chain works" icon="link" href="/the-chain">
+    Understand how builder and reviewer pairs chain together across lifecycle phases.
   </Card>
-    <Card
-    title="Set up navigation"
-    icon="map"
-    href="/essentials/navigation"
-  >
-    Organize your docs to help users find what they need and succeed with your product.
+  <Card title="ISO 26262 Functional Safety" icon="shield-halved" href="/skills/iso26262/foundation">
+    HARA, FSC, TSC, FMEDA, SW/HW lanes, and safety case skills.
   </Card>
-  <Card
-    title="API documentation"
-    icon="terminal"
-    href="/api-reference/introduction"
-  >
-    Auto-generate API documentation from OpenAPI specifications.
+  <Card title="Cybersecurity & SOTIF" icon="lock" href="/skills/cybersecurity/iso21434-overview">
+    TARA, cybersecurity goals, SOTIF analysis, and incident response planning.
   </Card>
-</Columns>
+  <Card title="AIAG-VDA Quality & ASPICE" icon="circle-check" href="/skills/quality/aiag-vda-overview">
+    APQP, DFMEA, PFMEA, PPAP, Automotive SPICE assessments, and continuous improvement.
+  </Card>
+  <Card title="AUTOSAR, Diagnostics & Protocols" icon="microchip" href="/skills/technical/autosar">
+    Classic and Adaptive AUTOSAR, UDS/DTC/ODX diagnostics, CAN/LIN/FlexRay/Ethernet.
+  </Card>
+  <Card title="Systems Engineering" icon="diagram-project" href="/skills/systems/mbse-sysml">
+    MBSE, SysML diagrams, V&V plans, traceability matrices, and program management.
+  </Card>
+  <Card title="Standards Reference" icon="book" href="/standards/overview">
+    Full index of covered standards from ISO 26262 to ASAM MCD-2 MC and OMG SysML.
+  </Card>
+</CardGroup>
 
-## Create beautiful pages
+## What's included
 
-Everything you need to create world-class documentation.
+The suite spans every major automotive engineering discipline:
 
-<Columns cols={2}>
-  <Card
-    title="Write with MDX"
-    icon="pen-fancy"
-    href="/essentials/markdown"
-  >
-    Use MDX to style your docs pages.
+<CardGroup cols={3}>
+  <Card title="Functional Safety" icon="shield-halved">
+    ISO 26262:2018 — concept through safety case, HW and SW lanes, FMEDA
   </Card>
-  <Card
-    title="Code samples"
-    icon="code"
-    href="/essentials/code"
-  >
-    Add sample code to demonstrate how to use your product.
+  <Card title="Cybersecurity" icon="lock">
+    ISO/SAE 21434:2021 — TARA, goals, concept, architecture, IR plan, secure coding
   </Card>
-  <Card
-    title="Images"
-    icon="image"
-    href="/essentials/images"
-  >
-    Display images and other media.
+  <Card title="SOTIF" icon="eye">
+    ISO 21448:2022 — ADAS/AV analysis, triggering conditions, validation strategy
   </Card>
-  <Card
-    title="Reusable snippets"
-    icon="recycle"
-    href="/essentials/reusable-snippets"
-  >
-    Write once and reuse across your docs.
+  <Card title="Quality" icon="star">
+    AIAG-VDA FMEA, APQP, PPAP, Control Plan — IATF 16949 aligned
   </Card>
-</Columns>
+  <Card title="Automotive SPICE" icon="chart-line">
+    PAM 3.1/4.0 assessment, gap analysis, improvement plan, process evidence
+  </Card>
+  <Card title="AUTOSAR" icon="microchip">
+    Classic SWC/Composition/BSW/RTE and Adaptive app/service manifests
+  </Card>
+  <Card title="Diagnostics" icon="stethoscope">
+    UDS, DTC catalog, CDD, ODX, AUTOSAR DEM — ISO 14229 aligned
+  </Card>
+  <Card title="Communication" icon="network-wired">
+    DBC, LDF, ARXML, FlexRay, Automotive Ethernet, K-Matrix, gateway routing
+  </Card>
+  <Card title="Systems Engineering" icon="sitemap">
+    MBSE (ARCADIA), SysML, V&V plans, traceability matrices, program management
+  </Card>
+</CardGroup>
 
-## Make your content agent ready
+## The builder + reviewer pattern
 
-Make your docs work for humans and AI agents alike.
+Every artifact-producing skill follows the same pattern:
 
-<Columns cols={2}>
-  <Card
-    title="Prompt component"
-    icon="robot"
-    href="/agent-ready/prompt"
-  >
-    Embed shareable AI prompts readers can copy or open in Cursor.
-  </Card>
-  <Card
-    title="Visibility"
-    icon="eye"
-    href="/agent-ready/visibility"
-  >
-    Show different content to humans and agents reading your docs.
-  </Card>
-  <Card
-    title="Contextual menu"
-    icon="bolt"
-    href="/agent-ready/contextual"
-  >
-    Give readers one-click access to Claude, ChatGPT, Cursor, and more.
-  </Card>
-  <Card
-    title="AI coding tools"
-    icon="wand-magic-sparkles"
-    href="/ai-tools/claude-code"
-  >
-    Set up Claude Code, Cursor, or Windsurf with Mintlify's skill.
-  </Card>
-</Columns>
-
-## Need inspiration?
-
-<Card
-  title="See complete examples"
-  icon="stars"
-  href="https://mintlify.com/customers"
->
-  Browse our showcase of exceptional documentation sites.
-</Card>
+<Steps>
+  <Step title="Trigger the builder">
+    Phrase your request naturally — "Build a HARA for an Electronic Stability Control ECU." The builder skill produces a structured xlsx output following the relevant standard.
+  </Step>
+  <Step title="Run the reviewer">
+    Pass the builder's xlsx output to the matching reviewer skill. The reviewer runs a confirmation-measures checklist and produces a visual dashboard with KPI tiles, compliance charts, and a findings table.
+  </Step>
+  <Step title="Feed the next phase">
+    The reviewed xlsx becomes the stable file-format input for the next downstream skill in the chain — HARA feeds FSC, FSC feeds TSC, and so on through the full lifecycle.
+  </Step>
+</Steps>

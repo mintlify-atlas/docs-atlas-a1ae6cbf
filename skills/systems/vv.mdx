@@ -1,0 +1,114 @@
+---
+title: "Verification and Validation Skills"
+description: "Five builder/reviewer pairs covering V&V planning, test case generation, traceability matrices, and execution reporting per ISO 26262 and IEEE 1012."
+---
+
+Verification and Validation are not a single phase but a continuous thread that runs from concept through production release. The five skill pairs in this section produce the complete V&V artifact chain: a verification plan that defines the methods, a validation plan that defines the vehicle-level campaign, a test case catalog that operationalizes both plans, a traceability matrix that proves coverage, and an execution report that closes the loop with pass/fail evidence and residual risk acceptance. Each artifact feeds the next, and each builder is paired with a reviewer that applies a confirmation-measures checklist without modifying the source.
+
+## Skill pairs
+
+<AccordionGroup>
+  <Accordion title="verification-plan-builder + verification-plan-checklist-reviewer" defaultOpen={true}>
+    Produces a Verification Plan per ISO 26262-8 §9 and IEEE 1012, covering the full range of verification methods for a software or hardware component.
+
+    **Plan content:**
+
+    | Section | Description |
+    |---|---|
+    | Verification methods | Review, analysis, simulation, test — method selection per ASIL (ISO 26262-6 Table 10 / Table 11) |
+    | ASIL method matrix | Required and recommended methods mapped against ASIL A through D |
+    | Work product list | All work products subject to verification with responsible role and completion criterion |
+    | Schedule | Verification activities mapped to project milestones with dependency links |
+
+    The reviewer checks that method selection is consistent with the component's ASIL, that every work product has an assigned verification method, and that the schedule is internally consistent.
+
+    <Tip>
+      Trigger phrase: "Build a Verification Plan for our [SW/HW component]"
+    </Tip>
+  </Accordion>
+
+  <Accordion title="validation-plan-builder + validation-plan-checklist-reviewer">
+    Produces an Item Validation Plan per ISO 26262-4 §9 covering validation at the vehicle level, after integration of the item into the vehicle.
+
+    **Plan content:**
+    - Item Validation Plan scope and objectives
+    - Validation environment: vehicle configuration, test track or road conditions, instrumentation requirements
+    - Test environment definition: hardware-in-the-loop, vehicle prototype, or production-representative configuration
+    - Pass/fail criteria at the vehicle level, linked to safety goals from the FSC
+
+    The reviewer verifies that the validation scope addresses every safety goal, that the test environment matches the production-representative specification, and that instrumentation requirements are fully enumerated.
+  </Accordion>
+
+  <Accordion title="test-case-catalog-builder + test-case-catalog-checklist-reviewer">
+    Produces a structured test case catalog for a given set of requirements, covering both safety requirements and cybersecurity requirements.
+
+    **Each test case includes:**
+
+    <Columns cols={2}>
+      <Card title="Setup" icon="sliders">
+        Preconditions: system state, environment configuration, and prerequisite test cases that must pass first.
+      </Card>
+      <Card title="Execution" icon="play">
+        Test inputs and stimuli: signal values, timing sequences, fault injections, and environmental triggers.
+      </Card>
+      <Card title="Evaluation" icon="circle-check">
+        Expected outputs and pass/fail criteria: observable behaviors, measurable values, and timing constraints.
+      </Card>
+      <Card title="Traceability" icon="link">
+        Requirement ID links to safety requirements, cybersecurity requirements, or both — supporting bidirectional RTM population.
+      </Card>
+    </Columns>
+
+    The reviewer checks that every test case has at least one requirement link, that pass/fail criteria are measurable and unambiguous, and that the catalog covers all requirements in the supplied input list.
+
+    <Tip>
+      Trigger phrase: "Generate test cases for [requirement ID list]"
+    </Tip>
+  </Accordion>
+
+  <Accordion title="traceability-matrix-builder + traceability-matrix-checklist-reviewer">
+    Produces a bidirectional Requirements Traceability Matrix (RTM) across up to three levels of the requirement hierarchy.
+
+    **RTM features:**
+
+    | Feature | Description |
+    |---|---|
+    | Multi-level coverage | System Requirement → SW Requirement → Test Case |
+    | Coverage analysis | Percentage of requirements with at least one associated test case, per requirement level |
+    | Orphan identification | Requirements without test cases; test cases without a requirement link |
+    | Bidirectional navigation | Upstream and downstream links traversable in both directions |
+
+    The reviewer validates that coverage percentages are correctly computed, that no orphan rows are present without a documented waiver, and that the matrix is consistent with the test case catalog supplied as input.
+  </Accordion>
+
+  <Accordion title="vv-execution-report-builder + vv-execution-report-checklist-reviewer">
+    Produces a V&V campaign execution report that consolidates test results, defect records, coverage metrics, and a residual risk acceptance statement.
+
+    **Report sections:**
+
+    | Section | Content |
+    |---|---|
+    | Test result summary | Pass / Fail / Blocked / N/A counts with trend over execution cycles |
+    | Defect log | Each defect with severity (Critical / Major / Minor), status (Open / Fixed / Waived), and linked test case |
+    | Coverage metrics | Requirements coverage, test execution coverage, and regression coverage |
+    | Residual risk acceptance | Statement identifying any unresolved failures, their risk classification, and the accountable safety manager's sign-off |
+
+    The reviewer checks that all executed test cases map to catalog entries, that every open defect is classified and tracked, and that the residual risk statement is present and explicitly addresses any Fail or Blocked items.
+  </Accordion>
+</AccordionGroup>
+
+## Artifact flow
+
+The five V&V skill outputs form a directed chain. Building them in order avoids rework caused by scope mismatches between planning and execution.
+
+```mermaid
+flowchart LR
+    A[Verification Plan] --> C[Test Case Catalog]
+    B[Validation Plan] --> C
+    C --> D[Traceability Matrix]
+    D --> E[V&V Execution Report]
+```
+
+<Note>
+  The test case catalog consumes the verification and validation plans as upstream inputs. The traceability matrix consumes the catalog. The execution report consumes the matrix. Running the builders out of order is supported but requires manually supplying the upstream artifact that would otherwise be produced by the preceding builder.
+</Note>

@@ -1,0 +1,79 @@
+---
+title: "ISO 26262 SW Lane Skills: Part 6 Software Development"
+description: "Four builder/reviewer pairs covering SW architecture, safety requirements, software FMEA, and HW-SW interface specification for ISO 26262 Part 6."
+---
+
+ISO 26262 Part 6 governs software development from architectural design through safety requirements, failure analysis, and the software-side of the hardware-software interface. The four SW lane skill pairs follow the same builder/reviewer chain structure as the HW lane: each builder consumes the upstream TSC and HW lane artifacts as its input contract, produces a standards-compliant xlsx deliverable, and the paired reviewer applies a confirmation-measures checklist. Together these four pairs produce the complete software safety evidence package that feeds directly into the Safety Case.
+
+<AccordionGroup>
+  <Accordion title="sw-arch-builder + reviewer" icon="layer-group">
+    **Standard reference:** ISO 26262-6 §7
+
+    The `sw-arch-builder` produces a software architecture specification derived from the SW-TSRs in the TSC. It defines the RTOS task structure, scheduling policy, MPU partition layout for freedom from interference, and MISRA C:2012 / AUTOSAR C++14 coding targets per ASIL. The reviewer confirms that every SW-TSR is allocated to at least one software component and that freedom-from-interference arguments cover all partition boundaries.
+
+    **Inputs**
+    - TSC artifact with SW-TSR list and ASIL assignments
+    - Target platform description (processor, RTOS, memory map)
+
+    **Outputs**
+    - Software component hierarchy with ASIL tags and partition boundaries
+    - RTOS task list: name, period, priority, ASIL, and stack budget
+    - Scheduling policy and worst-case execution time (WCET) budget per task
+    - MPU region table with access permissions enforcing freedom from interference between ASIL partitions and QM code
+    - MISRA C:2012 required / advisory rule profile per ASIL level; AUTOSAR C++14 profile for C++ codebases
+    - SW architectural design document structured per ISO 26262-6 §7
+  </Accordion>
+
+  <Accordion title="sw-sr-builder + reviewer" icon="shield-check">
+    **Standard reference:** ISO 26262-6 §6
+
+    The `sw-sr-builder` derives the Software Safety Requirements from the SW-TSRs and FSRs. It assigns a verification method to every requirement — choosing from formal methods, structural coverage analysis (MC/DC, branch, statement), review, or test — based on the ASIL level and requirement type. The reviewer verifies that ASIL-appropriate verification methods are selected and that every SW-TSR traces to at least one SW safety requirement.
+
+    **Inputs**
+    - TSC artifact with SW-TSR list and ASIL assignments
+    - FSC artifact (for FSR traceability)
+
+    **Outputs**
+    - SW Safety Requirements with unique identifiers and ASIL tags
+    - Verification method assignment per requirement, with rationale (MC/DC required from ASIL C upward; formal methods recommended for ASIL D)
+    - Traceability matrix: SW-SR ↔ SW-TSR ↔ FSR ↔ safety goal
+    - Structured xlsx artifact per ISO 26262-6 §6
+  </Accordion>
+
+  <Accordion title="sw-fmea-builder + reviewer" icon="bug">
+    **Standard reference:** ISO 26262-6 §7.4.6
+
+    The `sw-fmea-builder` performs a Software FMEA at the software component level, identifying software failure modes (incorrect value, stuck value, inverted logic, timing violation, omission) for each safety-relevant component and determining whether each failure mode is detected by a safety mechanism or remains as residual risk. The reviewer verifies that residual risk ratings are below the qualitative thresholds applicable to the target ASIL and flags any unmitigated failure mode as a finding.
+
+    **Inputs**
+    - SW architecture artifact (component list with ASIL tags)
+    - SW Safety Requirements (for coverage check)
+
+    **Outputs**
+    - SW FMEA table: component → failure mode → effect → detection mechanism → residual risk rating → ASIL threshold compliance
+    - Qualitative residual risk assessment per ASIL (acceptable / conditional / not acceptable)
+    - Summary of unmitigated failure modes with recommended corrective actions
+    - Structured xlsx artifact per ISO 26262-6 §7.4.6
+  </Accordion>
+
+  <Accordion title="sw-hsis-builder + reviewer" icon="code">
+    **Standard reference:** ISO 26262-5 §8 / ISO 26262-6 §7.4.9
+
+    The `sw-hsis-builder` produces the software-side Hardware-Software Interface specification from the HSI contract generated in the HW lane. It defines the handler functions, ISR entry points, and software-side range checks that correspond to every HSI signal. As with the HW-lane `hsi-builder`, it generates a C header file that mirrors the hardware-side header, ensuring that both sides share a single, version-controlled type and range definition.
+
+    **Inputs**
+    - HSI specification artifact from `hsi-builder`
+    - SW architecture artifact (for component ownership assignment)
+
+    **Outputs**
+    - SW-side HSI specification: signal → software handler function → ASIL tag → range check implementation → error notification path
+    - Handler function signatures in C (compatible with MISRA C:2012 and AUTOSAR C++14 environments)
+    - C header file (`sw_hsi_handlers.h`) with function prototypes and signal range macros
+    - Traceability: each SW-side handler back to the corresponding HSI signal and SW-SR
+    - Structured xlsx artifact per ISO 26262-6 §7.4.9
+  </Accordion>
+</AccordionGroup>
+
+<Note>
+  Freedom from interference between software partitions — required by ISO 26262-6 §7.4.2 for mixed-ASIL architectures — is enforced through the MPU region table produced by the `sw-arch-builder`. The SW FMEA reviewer checks that every cross-partition interaction identified in the SW architecture has a corresponding freedom-from-interference argument, and flags any unargued interaction as a finding that must be resolved before the safety case can close.
+</Note>

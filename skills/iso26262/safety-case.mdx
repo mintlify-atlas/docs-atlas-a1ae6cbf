@@ -1,0 +1,84 @@
+---
+title: "ISO 26262 Safety Case Skills: GSN Capstone Argument"
+description: "The safety-case-builder assembles a GSN-structured argument pulling evidence from every upstream artifact across the full ISO 26262 lifecycle chain."
+---
+
+The Safety Case is the capstone of the ISO 26262 lifecycle. Where every preceding skill pair produced a single phase artifact, the Safety Case assembles the entire artifact chain into a structured argument that demonstrates, to the confidence required by the target ASIL, that the item is free of unreasonable risk. The `safety-case-builder` does this using Goal Structuring Notation (GSN), a formal argumentation language where every safety claim is broken down into sub-goals supported by strategies, grounded in solutions that reference concrete evidence artifacts. The `safety-case-checklist-reviewer` then verifies that every normative claim is supported, every evidence reference is resolved, and confirmation measures have been applied at each lifecycle phase.
+
+<AccordionGroup>
+  <Accordion title="safety-case-builder + safety-case-checklist-reviewer" icon="shield">
+    **Standard reference:** ISO 26262-2 §6.4.13, ISO 26262-10 §7
+
+    The `safety-case-builder` generates a GSN-style safety case argument that pulls evidence from all upstream artifacts produced across the full ISO 26262 lifecycle. It constructs the goal hierarchy from the safety goals established in the HARA, decomposes each goal through the FSC and TSC, and grounds the argument at the hardware and software artifact layer with specific references to FMEDA metrics, SW FMEA residual risk ratings, and V&V traceability. The `safety-case-checklist-reviewer` verifies structural completeness, evidence resolution, and confirmation-measures compliance, producing a visual dashboard with a goal coverage chart, evidence resolution status, and a findings table.
+
+    **Trigger phrase**
+
+    ```text
+    Build a Safety Case for our [system] program
+    ```
+
+    **Inputs — full upstream chain**
+
+    | Artifact | Produced by |
+    |----------|-------------|
+    | Item Definition | `item-definition-builder` |
+    | Safety Plan | `safety-plan-builder` |
+    | HARA | `hara-builder` |
+    | FSC | `fsc-builder` |
+    | TSC | `tsc-builder` |
+    | HW Safety Requirements | `hw-safety-reqs-builder` |
+    | HW Architecture | `hw-architecture-builder` |
+    | FMEDA | `fmeda-builder` |
+    | SW Safety Requirements | `sw-sr-builder` |
+    | SW Architecture | `sw-arch-builder` |
+    | SW FMEA | `sw-fmea-builder` |
+    | V&V artifacts | `verification-plan-builder`, `vv-execution-report-builder` |
+
+    **Outputs**
+    - Full GSN safety case document with Goals, Strategies, Solutions, and Context nodes
+    - Goal hierarchy structured from top-level safety claim down to per-artifact evidence references
+    - Evidence index mapping each Solution node to a specific artifact, section, and page reference
+    - Open claims register identifying any goals not yet fully supported (for in-development programs)
+    - Structured xlsx artifact per ISO 26262-2 §6.4.13
+  </Accordion>
+</AccordionGroup>
+
+## GSN structure
+
+Goal Structuring Notation organizes the safety argument into four node types. The `safety-case-builder` instantiates all four across the artifact chain:
+
+<Columns cols={2}>
+  <Card title="Goals and sub-goals" icon="bullseye">
+    Claims that must be established. The top goal states that the item is free of unreasonable risk for its safety goals and ASILs. Sub-goals decompose this claim by safety goal, by lifecycle phase, and by hardware/software lane.
+  </Card>
+  <Card title="Strategies" icon="chess">
+    Argumentation approaches that justify how a goal is decomposed into sub-goals. For example: "Argue over the lifecycle phases defined in the Safety Plan" or "Argue over HW and SW lanes independently per ASIL decomposition."
+  </Card>
+  <Card title="Solutions" icon="circle-check">
+    Leaf nodes that reference a concrete evidence artifact — an FMEDA result, a V&V execution report verdict, a confirmed reviewer output — as grounds for a goal. Every solution includes a document reference and confirmation status.
+  </Card>
+  <Card title="Context" icon="circle-info">
+    Scope statements that bound a goal or strategy. Used to record the item boundary (from the Item Definition), the ASIL targets (from the HARA), and the operational design domain assumed by the argument.
+  </Card>
+</Columns>
+
+## Artifact chain coverage
+
+The safety case argument follows the chain from Item Definition through to V&V:
+
+```mermaid
+flowchart TD
+    G0["G0: Item is free of unreasonable risk (ASIL target)"]
+    G0 --> G1["G1: Hazards correctly identified and rated (HARA)"]
+    G0 --> G2["G2: Safety goals implemented in FSC (FSC)"]
+    G0 --> G3["G3: Technical design satisfies FSC (TSC)"]
+    G3 --> G4["G4: HW lane satisfies HW-TSRs (HW-SR, HW Arch, FMEDA)"]
+    G3 --> G5["G5: SW lane satisfies SW-TSRs (SW-SR, SW Arch, SW FMEA)"]
+    G0 --> G6["G6: V&V demonstrates item behavior (V&V Execution Report)"]
+```
+
+Each node in this hierarchy is backed by the corresponding reviewer-confirmed artifact. The builder embeds the reviewer dashboard KPI summary as the evidence citation for each Solution node, so the safety case is self-contained and auditor-readable without requiring cross-referencing of separate files.
+
+<Note>
+  ISO 26262-2 §6.4 requires that confirmation measures — independent review, functional safety audit, and functional safety assessment — are applied at defined lifecycle phases and recorded in the Safety Plan. The `safety-case-checklist-reviewer` verifies that every required confirmation measure listed in the Safety Plan appears as a resolved Solution node in the safety case before issuing a passing dashboard verdict. Any unresolved confirmation measure is flagged as a critical finding that blocks safety case closure.
+</Note>

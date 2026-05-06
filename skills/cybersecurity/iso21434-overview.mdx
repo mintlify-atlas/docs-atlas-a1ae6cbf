@@ -1,0 +1,84 @@
+---
+title: "ISO/SAE 21434 Cybersecurity Skills Overview"
+description: "Six builder/reviewer skill pairs covering the full UN R155-mandated cybersecurity engineering chain from TARA through incident response and secure coding."
+---
+
+The ISO/SAE 21434 cybersecurity chain in this suite spans six builder/reviewer pairs that take a vehicle item from initial threat analysis through to a production-ready incident response plan and secure coding standard. Each pair is UN R155 mandated — OEMs and Tier-1 suppliers seeking type approval must demonstrate a systematic cybersecurity management process that covers every link in this chain. The builder skills produce structured xlsx deliverables; the matching reviewer skills run confirmation-measure checklists and output visual dashboards with KPI tiles, compliance charts, and findings tables.
+
+## UN R155 type-approval requirement
+
+<Note>
+  UN Regulation No. 155 requires vehicle manufacturers to hold a Cybersecurity Management System (CSMS) certificate and demonstrate that cybersecurity engineering activities — including threat analysis, goal setting, concept derivation, and incident response — are systematically applied to every vehicle type. The six skill pairs below map directly to the activities that auditors and technical services inspect during type approval.
+</Note>
+
+## The cybersecurity chain
+
+The skills are designed to execute in sequence. Each builder consumes the upstream skill's xlsx output as a stable file-format contract, so changes at one level automatically propagate downstream.
+
+```mermaid
+flowchart LR
+    A[TARA] --> B[CS Goals]
+    B --> C[CS Concept]
+    C --> D[CS Architecture]
+    D --> E[IR Plan]
+    D --> F[Secure Coding Guidelines]
+```
+
+## Skill pairs
+
+<CardGroup cols={2}>
+  <Card title="tara-builder" icon="magnifying-glass" href="/skills/cybersecurity/tara-to-architecture">
+    Threat Analysis and Risk Assessment with full STRIDE coverage and ISO/SAE 21434 §15 Risk Value lookup. Paired with `tara-checklist-reviewer`.
+  </Card>
+  <Card title="cs-goals-builder" icon="bullseye" href="/skills/cybersecurity/tara-to-architecture">
+    Cybersecurity Goals derived from TARA risk values with Cybersecurity Assurance Level (CAL 1–4) assignment. Paired with `cs-goals-checklist-reviewer`.
+  </Card>
+  <Card title="cs-concept-builder" icon="file-shield" href="/skills/cybersecurity/tara-to-architecture">
+    Cybersecurity Requirement (CSR) derivation per CIA+A property — Confidentiality, Integrity, Availability, Authenticity. Paired with `cs-concept-checklist-reviewer`.
+  </Card>
+  <Card title="cs-architecture-builder" icon="server" href="/skills/cybersecurity/tara-to-architecture">
+    Cryptographic algorithm inventory, key management lifecycle, and secure boot chain. Paired with `cs-architecture-checklist-reviewer`.
+  </Card>
+  <Card title="incident-response-plan-builder" icon="triangle-exclamation">
+    PSIRT plan with UN R155, ENISA, and NHTSA notification deadlines. Paired with `incident-response-plan-checklist-reviewer`.
+  </Card>
+  <Card title="secure-coding-guidelines-builder" icon="code">
+    CERT C, MISRA C:2012 Amendment 1, and AUTOSAR C++14 secure subset. Paired with `secure-coding-guidelines-checklist-reviewer`.
+  </Card>
+</CardGroup>
+
+## Skill summary
+
+<AccordionGroup>
+  <Accordion title="tara-builder — Threat Analysis and Risk Assessment">
+    Produces a TARA worksheet covering all STRIDE threat categories (Spoofing, Tampering, Repudiation, Information Disclosure, Denial of Service, Elevation of Privilege) for every asset in scope. Attack feasibility is rated across five dimensions — Elapsed Time, Specialist Expertise, Knowledge of Item, Window of Opportunity, and Equipment — and combined with impact ratings to produce an ISO/SAE 21434 §15 Risk Value for each threat scenario.
+
+    **Trigger phrase:** "Run a TARA for our gateway ECU"
+  </Accordion>
+  <Accordion title="cs-goals-builder — Cybersecurity Goals with CAL assignment">
+    Derives cybersecurity goals from the TARA risk values and assigns a Cybersecurity Assurance Level (CAL 1–4) to each goal. CAL drives the rigor of subsequent verification and validation activities, mirroring the role of ASIL in ISO 26262.
+  </Accordion>
+  <Accordion title="cs-concept-builder — CSR derivation">
+    Maps each cybersecurity goal to one or more Cybersecurity Requirements (CSRs), organized by cybersecurity property: Confidentiality, Integrity, Availability, and Authenticity. This is the primary output consumed by `cs-architecture-builder`.
+  </Accordion>
+  <Accordion title="cs-architecture-builder — Cryptographic and secure boot">
+    Produces a cryptographic algorithm inventory (AES-128/256, RSA, ECDSA, SHA-256/512), a key management lifecycle matrix, a secure boot chain verification table, and Hardware Security Module (HSM) integration references. All items are traced back to the CSRs from the concept phase.
+  </Accordion>
+  <Accordion title="incident-response-plan-builder — PSIRT and notification deadlines">
+    Generates a Product Security Incident Response Team (PSIRT) plan covering vulnerability intake, triage, remediation, disclosure, and post-incident review. Notification deadline tables are pre-populated for UN R155 (competent authority reporting), ENISA (significant incident thresholds), and NHTSA (safety defect reporting) obligations.
+  </Accordion>
+  <Accordion title="secure-coding-guidelines-builder — Secure coding standard">
+    Produces a project-specific secure coding standard combining CERT C rules, MISRA C:2012 Amendment 1 additions, and the AUTOSAR C++14 secure subset. Rules are tagged by severity and mapped to the CSRs they address.
+  </Accordion>
+</AccordionGroup>
+
+## Related pages
+
+<CardGroup cols={2}>
+  <Card title="TARA through CS Architecture" icon="shield" href="/skills/cybersecurity/tara-to-architecture">
+    Deep dive into the four core chain skills: threat modeling, goal setting, concept derivation, and architecture hardening.
+  </Card>
+  <Card title="SOTIF — ISO 21448" icon="eye" href="/skills/cybersecurity/sotif-iso21448">
+    ISO 21448:2022 skills for ADAS and autonomous driving — SOTIF analysis, triggering conditions, and validation strategy.
+  </Card>
+</CardGroup>

@@ -1,0 +1,152 @@
+---
+title: "Safety Program Management Skills"
+description: "Five chain-integrated builder/reviewer pairs for risk registers, gate reviews, work product roll-ups, change impact analysis, and lessons learned."
+---
+
+Delivering a safety case on time requires more than engineering skill — it requires systematic management of programmatic risk, lifecycle milestones, artifact completion, and knowledge retention across programs. The five skill pairs in this section address exactly those concerns. They are chain-integrated: gate reviews reference HARA, FSC, and TSC outputs; change impact analysis traverses the full artifact chain from HARA through test cases; and lessons learned capture both technical and process findings for future programs. Each builder produces a structured xlsx artifact; the matching reviewer applies a confirmation-measures checklist and delivers a visual dashboard with KPI tiles, findings, and RAG status.
+
+<Note>
+  These skills are chain-integrated. Gate reviews pull evidence from HARA, FSC, and TSC outputs. Change impact analysis references the complete artifact chain from item definition through test cases. Supplying the upstream xlsx artifacts as context gives the builders full traceability; the skills will prompt for any missing upstream artifacts before generating output.
+</Note>
+
+## Skill pairs
+
+<AccordionGroup>
+  <Accordion title="safety-program-risk-register-builder + safety-program-risk-register-checklist-reviewer" defaultOpen={true}>
+    Produces a programmatic risk register for risks that threaten safety case delivery — distinct from the technical risk registers maintained within HARA and FMEDA.
+
+    **Risk register content:**
+
+    | Element | Description |
+    |---|---|
+    | Risk categories | Resource, Schedule, Technical, Supplier, Regulatory |
+    | Probability × Impact matrix | 5×5 heat map with numeric risk score and color-coded severity |
+    | Mitigation actions | Specific actions with owner, due date, and target risk score after mitigation |
+    | Residual risk tracking | Risk score after mitigation, with acceptance threshold and accountable owner |
+
+    The reviewer verifies that every identified risk has a mitigation action and an owner, that the probability and impact scores are consistent with the heat map, and that high-severity risks (score ≥ 12) have escalation paths documented.
+
+    <Tip>
+      Trigger phrase: "Build a Safety Program Risk Register for [project]"
+    </Tip>
+  </Accordion>
+
+  <Accordion title="safety-gate-review-builder + safety-gate-review-checklist-reviewer">
+    Produces a phase-gate review package for a named ISO 26262 lifecycle milestone, with a formal verdict and an evidence checklist traceable to upstream safety artifacts.
+
+    **Gate review content:**
+
+    | Gate | Upstream evidence reviewed |
+    |---|---|
+    | Item Definition gate | Item definition, SEooC assumptions (if applicable) |
+    | HARA gate | HARA with ASIL assignments and safety goals |
+    | FSC gate | FSC with FTA, FSRs, and ASIL decomposition |
+    | TSC gate | TSC with HW-TSRs, SW-TSRs, HSI scaffold |
+    | SW/HW development gates | Architecture, safety requirements, FMEA/FMEDA |
+    | Integration and V&V gates | Test case catalog, traceability matrix, V&V execution report |
+
+    **Verdict categories:**
+
+    <Columns cols={3}>
+      <Card title="Go" icon="circle-check" color="#22c55e">
+        All evidence complete, no open major findings. Program may proceed to the next phase.
+      </Card>
+      <Card title="Conditional Go" icon="circle-exclamation" color="#f59e0b">
+        Minor findings present. Program may proceed subject to documented conditions and a defined closure date.
+      </Card>
+      <Card title="No-Go" icon="circle-xmark" color="#ef4444">
+        Major or critical findings open. Program must resolve findings and repeat the gate review before proceeding.
+      </Card>
+    </Columns>
+
+    Outstanding issues and conditions are captured in a findings table with severity, owner, and due date.
+  </Accordion>
+
+  <Accordion title="wp-status-rollup-builder + wp-status-rollup-checklist-reviewer">
+    Produces a work product completion roll-up across the full ISO 26262 safety lifecycle, giving program management a single-page view of artifact health.
+
+    **Roll-up content:**
+
+    | Element | Description |
+    |---|---|
+    | Status per work product | Complete / In Review / Draft / Not Started |
+    | ASIL coverage | ASIL assignment for each work product, with verification that ASIL-D work products have ASIL-D-compliant review evidence |
+    | RAG status | Red / Amber / Green per work product based on status and schedule position |
+    | Summary metrics | Counts and percentages by status category and by ASIL level |
+
+    The reviewer checks that RAG assignments are consistent with status and schedule, that no ASIL-D work product is marked Complete without a reviewer sign-off, and that the roll-up date matches the source artifacts.
+  </Accordion>
+
+  <Accordion title="change-impact-analysis-builder + change-impact-analysis-checklist-reviewer">
+    Produces a change impact analysis across the full artifact chain for a described change — from item definition and HARA through safety requirements, architecture, and test cases.
+
+    **Artifact chain traversed:**
+
+    ```
+    Item Definition → HARA → FSC → TSC → HW/SW Requirements → Architecture → Test Cases
+    ```
+
+    **Impact classification:**
+
+    | Classification | Meaning |
+    |---|---|
+    | High | Change invalidates or contradicts the artifact; full rework required |
+    | Medium | Change affects one or more sections; targeted update required |
+    | Low | Change noted for awareness; no update required at this time |
+
+    **Re-verification and re-validation scope** is derived automatically from the impact classification: High-impact artifacts trigger re-verification; a change propagating to test cases triggers re-validation scope determination.
+
+    The reviewer verifies that the impact classification is justified for each artifact, that re-verification scope is documented for every High-impact artifact, and that the analysis is signed off by the responsible safety manager.
+
+    <Tip>
+      Trigger phrase: "Run a change impact analysis for [change description]"
+    </Tip>
+  </Accordion>
+
+  <Accordion title="lessons-learned-builder + lessons-learned-checklist-reviewer">
+    Produces a lessons learned register per ISO 26262-2 §5 and IATF 16949, capturing findings from the current program for retention and reuse in future programs.
+
+    **Register content:**
+
+    | Element | Description |
+    |---|---|
+    | Categories | Process, Technical, Supplier, Customer, Tool |
+    | Root cause | Brief root cause statement per lesson |
+    | Action items | Specific actions to prevent recurrence, with owner and due date |
+    | Knowledge library | Structured entries suitable for import into a program-level knowledge base |
+
+    The reviewer checks that every lesson has a root cause statement, that action items are specific and assigned, and that the register covers all five categories or provides a documented rationale for any empty category.
+  </Accordion>
+</AccordionGroup>
+
+## Chain integration diagram
+
+The five program management skills sit above the technical artifact chain, consuming its outputs to perform their work. The diagram below shows the primary upstream dependencies.
+
+```mermaid
+flowchart TD
+    subgraph Technical chain
+        A[Item Definition] --> B[HARA]
+        B --> C[FSC]
+        C --> D[TSC]
+        D --> E[HW / SW Requirements]
+        E --> F[Test Cases]
+    end
+
+    subgraph Program management
+        B --> G[Gate Review]
+        C --> G
+        D --> G
+        E --> H[WP Status Rollup]
+        F --> H
+        G --> H
+        B --> I[Change Impact Analysis]
+        C --> I
+        D --> I
+        E --> I
+        F --> I
+        H --> J[Lessons Learned]
+        I --> J
+        G --> K[Risk Register]
+    end
+```

@@ -1,0 +1,114 @@
+---
+title: "The builder-reviewer chain architecture"
+description: "How every builder skill produces a stable xlsx contract consumed by downstream builders, and how reviewer skills validate each artifact without modifying it."
+---
+
+The chain is the structural core of the Automotive Engineering Skills Suite. Every builder skill produces a standards-compliant xlsx artifact. Every reviewer skill validates that artifact against the relevant standard and produces a visual compliance dashboard. Downstream builder skills consume upstream xlsx outputs as stable file-format contracts — meaning a completed and reviewed HARA is the direct input to the FSC builder, the FSC feeds the TSC, and so on through the full safety lifecycle. No manual re-keying, no format mismatches between phases.
+
+## The ISO 26262 chain
+
+The foundational chain covers the full ISO 26262 lifecycle from concept through hardware and software lanes to the safety case capstone:
+
+```text
+Item Definition → Safety Plan → DIA
+        ↓
+      HARA → FSC → TSC
+        ↓              ↓
+   HW Lane         SW Lane
+   ↓ ↓ ↓ ↓         ↓ ↓ ↓ ↓
+HW-SR  Arch  HSI  FMEDA   SW-SR  Arch  FMEA  HSI
+        ↓                ↓
+            Safety Case (capstone)
+```
+
+Every box in this diagram has both a builder skill and a matching reviewer skill. The Safety Case capstone pulls evidence arguments from all upstream artifacts, making the chain's integrity essential to a defensible safety argument.
+
+## Parallel chains
+
+The suite runs parallel chains for each major automotive engineering domain, all following the same builder → reviewer → next-phase-builder pattern:
+
+<Tabs>
+  <Tab title="ISO/SAE 21434">
+    ```text
+    TARA → CS Goals → CS Concept → CS Architecture → IR Plan + Secure Coding
+    ```
+
+    The cybersecurity chain is mandated by UN R155. The TARA uses STRIDE coverage and Risk Value lookup. Cybersecurity Goals carry CAL assignments. The architecture phase produces a cryptographic inventory and key management structure. The Incident Response Plan includes PSIRT procedures with UN R155 / ENISA / NHTSA notification deadlines.
+  </Tab>
+  <Tab title="ISO 21448 SOTIF">
+    ```text
+    SOTIF Analysis → Triggering Conditions → Validation Strategy
+    ```
+
+    Designed for ADAS and autonomous vehicle programs. The analysis phase classifies scenarios across the four SOTIF quadrants and defines the Operational Design Domain. Triggering conditions cover environmental, sensor, road, road-user, system, and driver categories. The validation strategy specifies real-world, simulation, proving-ground, and field monitoring campaigns.
+  </Tab>
+  <Tab title="AIAG-VDA Quality">
+    ```text
+    APQP Plan → DFMEA → PFMEA → Control Plan → PPAP Package
+    ```
+
+    Aligned with IATF 16949. DFMEA and PFMEA use the 2019 AIAG-VDA handbook with Action Priority replacing the legacy RPN. The Control Plan captures SPC, 100% inspection, mistake-proofing, and audit checkpoints. The PPAP Package covers all 18 elements and includes the Part Submission Warrant.
+  </Tab>
+  <Tab title="Automotive SPICE">
+    ```text
+    ASPICE Assessment → Gap Analysis → Improvement Plan → Process Evidence
+    ```
+
+    Based on PAM 3.1 and 4.0. The assessment produces per-process Capability Level scores. The gap analysis classifies gaps to the target CL with severity ratings. The improvement plan generates a KPI-linked roadmap. The process evidence package organizes artifacts by process area for assessor review.
+  </Tab>
+</Tabs>
+
+## The stable file-format contract
+
+The chain works because every builder skill produces xlsx in a defined, consistent format that downstream skills are built to consume. This contract has two important consequences:
+
+1. **Changes propagate cleanly.** When a HARA changes — a new hazard is identified, an ASIL rating is revised — the downstream FSC builder receives the updated xlsx and regenerates the Functional Safety Concept from the source of truth. There is no risk of a downstream document referencing a superseded version of an upstream artifact.
+
+2. **Consistency is enforced structurally.** Because the format is defined by the skill, not by an individual engineer's spreadsheet conventions, every project using the same skill produces artifacts in the same structure. Review, audit, and knowledge transfer are faster when every HARA looks the same.
+
+## Common patterns across all skills
+
+All 152 skills share a set of design patterns that make the suite consistent and predictable regardless of which discipline you are working in.
+
+<AccordionGroup>
+  <Accordion title="NAVY/Calibri styling with ASIL/CAL color coding">
+    All builder outputs use a consistent NAVY/Calibri styling palette. ASIL ratings (QM through ASIL D) and CAL ratings (CAL 1 through CAL 4) are rendered with dedicated color coding, making the safety and cybersecurity integrity levels immediately visible across all artifacts.
+  </Accordion>
+  <Accordion title="Reviewer visual dashboards">
+    Every reviewer skill produces a visual dashboard containing:
+
+    - **KPI tiles** — headline metrics such as coverage percentages and conformance counts
+    - **Pie chart** — distribution of findings by category or severity
+    - **Compliance bar** — overall conformance score against the applicable standard
+    - **Stacked rating breakdown** — section-by-section scores showing where the artifact is strong and where it has gaps
+    - **Findings table** — itemized list of non-conformances with references to the standard clause and recommended remediation
+  </Accordion>
+  <Accordion title="Reviewers never modify source artifacts">
+    A reviewer skill reads the builder's xlsx output and produces a separate review dashboard. It does not write back to the source artifact. Any gap or non-conformance identified during review is captured in a Recommended Actions section of the dashboard. This separation preserves the integrity of the reviewed artifact and maintains a clean audit trail between builder output and reviewer findings.
+  </Accordion>
+  <Accordion title="Auto-verification of quantitative thresholds">
+    Several reviewer skills automatically verify quantitative targets defined in the applicable standard:
+
+    | Skill | Metric verified | Threshold |
+    |---|---|---|
+    | `fmeda-reviewer` | SPFM, LFM, PMHF | Per-ASIL targets from ISO 26262-5 |
+    | `ppap-reviewer` | Cpk | 1.33 standard characteristics, 1.67 special characteristics |
+    | `sw-fmea-reviewer` | Residual risk | Per-ASIL threshold |
+    | `msa-gage-rr-reviewer` | Gauge R&R % | AIAG MSA 4th edition threshold |
+    | `spc-chart-reviewer` | Cpk | Configured target |
+
+    When a metric falls below its threshold, the reviewer flags it as a critical finding in the dashboard and includes the calculated value alongside the required target for direct comparison.
+  </Accordion>
+</AccordionGroup>
+
+## Chain integrity and program management
+
+The suite includes five chain-integrated program management skill pairs that operate across the full chain rather than within a single phase:
+
+- **Safety Program Risk Register** — programmatic risks affecting safety case delivery
+- **Safety Gate Review** — ISO 26262 phase-gate reviews with Go / Conditional / No-Go outcomes
+- **Work Product Status Roll-up** — completion status across all work products in the safety lifecycle
+- **Change Impact Analysis** — traces the impact of a proposed change across HARA, FSC, TSC, HW/SW requirements, and test artifacts
+- **Lessons Learned Register** — captures lessons per ISO 26262-2 §5 and IATF 16949 for reuse in future programs
+
+These skills depend on the same stable xlsx contracts produced by the phase-level builders, so they can read current artifact state without requiring manual status reporting from the engineering team.

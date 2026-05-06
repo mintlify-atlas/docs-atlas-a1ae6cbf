@@ -1,0 +1,133 @@
+---
+title: "AIAG-VDA Quality Skills: APQP, FMEA, and PPAP"
+description: "Five IATF 16949-aligned skill pairs covering APQP, DFMEA, PFMEA, Control Plan, and PPAP with Action Priority scoring per AIAG-VDA 2019."
+---
+
+The AIAG-VDA quality skills cover the full production quality lifecycle mandated by IATF 16949, from the first program gate review through final PPAP submission. Each skill pair follows the same builder-plus-reviewer pattern: the builder produces a structured deliverable from upstream inputs, and the reviewer runs a confirmation-measures checklist against it, surfacing gaps in a visual dashboard without modifying the source artifact. The five pairs form a deliberate chain — APQP gates drive the DFMEA scope, the DFMEA feeds the PFMEA, the PFMEA feeds the Control Plan, and the Control Plan anchors the PPAP submission.
+
+<Note>
+  The quality chain has a defined data flow: DFMEA failure modes and effects flow downstream into the PFMEA as process risk inputs, and confirmed PFMEA process steps and control methods flow directly into the Control Plan. Running these three builders in sequence — DFMEA → PFMEA → Control Plan — produces a traceable, internally consistent quality package that satisfies IATF 16949 cross-reference requirements.
+</Note>
+
+## Skill pairs
+
+<AccordionGroup>
+  <Accordion title="apqp-plan-builder + apqp-plan-checklist-reviewer" icon="calendar" defaultOpen={false}>
+    Generates a five-phase Advanced Product Quality Planning product quality plan with gate reviews, aligned to the AIAG APQP 2nd edition and IATF 16949 requirements.
+
+    **Five APQP phases**
+
+    <Steps>
+      <Step title="Phase 1: Plan and Define Program">
+        Captures voice of the customer, product assurance goals, preliminary bill of materials, preliminary process flow, and preliminary special characteristics list.
+      </Step>
+      <Step title="Phase 2: Product Design and Development">
+        Produces design FMEA, design verification plan, engineering drawings, design reviews, prototype build control plan, and engineering specifications.
+      </Step>
+      <Step title="Phase 3: Process Design and Development">
+        Produces process flow diagram, PFMEA, pre-launch control plan, floor plan layout, measurement system analysis plan, and preliminary process capability study plan.
+      </Step>
+      <Step title="Phase 4: Product and Process Validation">
+        Covers production trial run, measurement system evaluation, preliminary process capability study, production part approval, production validation testing, and packaging evaluation.
+      </Step>
+      <Step title="Phase 5: Launch, Feedback, Assessment and Corrective Action">
+        Tracks reduced variation, customer satisfaction, delivery and service, and lessons-learned inputs for future programs.
+      </Step>
+    </Steps>
+
+    **Trigger phrase:** "Build an APQP Plan for our [part/system] program"
+  </Accordion>
+
+  <Accordion title="dfmea-builder + dfmea-checklist-reviewer" icon="shield-halved" defaultOpen={false}>
+    Produces a Design FMEA per the AIAG-VDA FMEA Handbook 2019, replacing the legacy RPN scoring system with Action Priority (AP) classification.
+
+    **Action Priority categories**
+
+    | AP Level | Meaning | Required response |
+    |----------|---------|-------------------|
+    | H (High) | Highest risk — failure mode demands immediate action | Mandatory optimization action required |
+    | M (Medium) | Moderate risk — optimization actions should be defined | Optimization recommended with justification if not acted on |
+    | L (Low) | Lower risk — optimization at team's discretion | Optional, document rationale |
+
+    **Seven-step AIAG-VDA approach**
+
+    <Steps>
+      <Step title="Step 1: Planning and Preparation">Define scope, team, and analysis boundaries.</Step>
+      <Step title="Step 2: Structure Analysis">Decompose the system into subsystems, components, and part elements.</Step>
+      <Step title="Step 3: Function Analysis">Assign intended functions and functional requirements to each structural element.</Step>
+      <Step title="Step 4: Failure Analysis">Identify failure modes, failure effects, and failure causes for each function.</Step>
+      <Step title="Step 5: Risk Analysis">Score Severity, Occurrence, and Detection; derive AP using the AIAG-VDA lookup table.</Step>
+      <Step title="Step 6: Optimization">Define and implement preventive and detective actions to reduce AP ratings.</Step>
+      <Step title="Step 7: Results Documentation">Capture AP after actions, summarize open items, and close the analysis.</Step>
+    </Steps>
+  </Accordion>
+
+  <Accordion title="pfmea-builder + pfmea-checklist-reviewer" icon="gears" defaultOpen={false}>
+    Produces a Process FMEA per the AIAG-VDA FMEA Handbook 2019, structured around process steps with AP-based risk prioritization.
+
+    The PFMEA uses the same seven-step approach as the DFMEA, applied at the process level. Each row captures a process step, the potential failure mode at that step, the effect of that failure on downstream operations or the end customer, and the cause within the process step. AP replaces RPN throughout.
+
+    **Analysis structure:** Process step × failure mode × effect chain
+
+    The builder consumes DFMEA output as an upstream input, ensuring that design-level failure modes with process implications are reflected in the PFMEA scope. PFMEA process steps become the row identifiers in the downstream Control Plan.
+  </Accordion>
+
+  <Accordion title="control-plan-builder + control-plan-checklist-reviewer" icon="clipboard-list" defaultOpen={false}>
+    Generates a Production Control Plan with the standard column structure required by IATF 16949 and AIAG Control Plan reference manual.
+
+    **Control Plan columns**
+
+    | Column | Content |
+    |--------|---------|
+    | Part / Process number | Step identifier aligned to PFMEA |
+    | Process name / operation description | Human-readable step name |
+    | Characteristics | Product or process characteristic being controlled |
+    | Specification / tolerance | Nominal value and upper/lower limits |
+    | Control method | How the characteristic is monitored |
+    | Reaction plan | Required response if control method detects out-of-control condition |
+
+    **Supported control methods**
+
+    <Columns cols={2}>
+      <Card title="SPC" icon="chart-line">
+        Statistical Process Control charting with defined subgroup size, sampling frequency, and chart type (X-bar/R, X-bar/S, Individuals/MR).
+      </Card>
+      <Card title="100% inspection" icon="magnifying-glass">
+        Full-population inspection at the process step, typically for safety or high-severity characteristics.
+      </Card>
+      <Card title="Mistake-proofing (poka-yoke)" icon="lock">
+        Error-proofing device or fixture that prevents or detects the defect at the source.
+      </Card>
+      <Card title="Audit" icon="check-double">
+        Periodic operator, supervisor, or quality audit per defined frequency and sample plan.
+      </Card>
+    </Columns>
+  </Accordion>
+
+  <Accordion title="ppap-package-builder + ppap-checklist-reviewer" icon="file-contract" defaultOpen={false}>
+    Generates an 18-element PPAP submission package per the AIAG PPAP 4th edition, including Part Submission Warrant (PSW) generation.
+
+    The reviewer auto-verifies process capability data against AIAG thresholds:
+
+    | Characteristic type | Required Cpk |
+    |---------------------|-------------|
+    | Standard characteristics | Cpk ≥ 1.33 |
+    | Special characteristics (safety / regulatory) | Cpk ≥ 1.67 |
+
+    Any capability result below the applicable threshold is flagged as a finding in the reviewer dashboard, with a recommended action requiring process improvement or customer notification before PSW sign-off.
+
+    **Trigger phrase:** "Build a PPAP Package for [part number]"
+  </Accordion>
+</AccordionGroup>
+
+## The quality chain at a glance
+
+```mermaid
+flowchart LR
+    A[APQP Plan\nGate reviews] --> B[DFMEA\nDesign risk — AP rated]
+    B --> C[PFMEA\nProcess risk — AP rated]
+    C --> D[Control Plan\nProcess controls]
+    D --> E[PPAP Package\nPSW + 18 elements]
+```
+
+Each builder in the chain accepts the prior builder's structured output as an upstream input, so changes to design failure modes automatically surface as candidate updates in the PFMEA and Control Plan rather than requiring manual reconciliation across disconnected spreadsheets.

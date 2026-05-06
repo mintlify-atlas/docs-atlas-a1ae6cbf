@@ -1,81 +1,73 @@
 ---
-title: "Quickstart"
-description: "Start building awesome documentation in minutes"
-icon: 'rocket'
+title: "Get started with Automotive Engineering Skills"
+description: "Download a .skill file, install it in Claude, and trigger your first automotive deliverable with a natural language phrase in under five minutes."
 ---
 
-## Get started in three steps
+Each skill in the suite is an independently installable `.skill` file. You do not need to install the entire suite to use a single skill — pick the phase you are working on, install only that skill, and Claude will produce the structured xlsx deliverable on demand. The steps below walk you through installing and triggering your first skill.
 
-Get your documentation site running locally and make your first customization.
+<Steps>
+  <Step title="Download the skill file">
+    Navigate to the `skills/` directory of the [automotive-skills-suite](https://github.com/jherrodthomas/automotive-skills-suite) repository on GitHub and download the `.skill` file for the phase you need.
 
-### Step 1: Set up your local environment
+    For example, to start with a Hazard Analysis and Risk Assessment, download `hara-builder.skill`. To validate a completed HARA, download `hara-checklist-reviewer.skill`.
 
-<AccordionGroup>
-  <Accordion icon="copy" title="Clone your docs locally">
-    During the onboarding process, you created a GitHub repository with your docs content if you didn't already have one. You can find a link to this repository in your [dashboard](https://dashboard.mintlify.com).
-    
-    To clone the repository locally so that you can make and preview changes to your docs, follow the [Cloning a repository](https://docs.github.com/en/repositories/creating-and-managing-repositories/cloning-a-repository) guide in the GitHub docs.
-  </Accordion>
-  <Accordion icon="rectangle-terminal" title="Start the preview server">
-    1. Install the Mintlify CLI: `npm i -g mint`
-    2. Navigate to your docs directory and run: `mint dev`
-    3. Open `http://localhost:3000` to see your docs live!
-    
-    <Tip>Your preview updates automatically as you edit files.</Tip>
-  </Accordion>
-</AccordionGroup>
+    <Tip>The GitHub Releases page provides a full bundle if you want to install all 152 skills at once.</Tip>
+  </Step>
+  <Step title="Install the skill in Claude">
+    Open Claude Desktop or Cowork and click **Save skill** (found in the skill management panel). Select the `.skill` file you downloaded.
 
-### Step 2: Deploy your changes
+    Once saved, the skill is active and Claude will pick it up automatically based on the triggering description declared in the skill's frontmatter — no additional configuration is required.
 
-<AccordionGroup>
-  <Accordion icon="github" title="Install our GitHub app">
-    Install the Mintlify GitHub app from your [dashboard](https://dashboard.mintlify.com/settings/organization/github-app).
-    
-    Our GitHub app automatically deploys your changes to your docs site, so you don't need to manage deployments yourself.
-</Accordion>
-<Accordion icon="palette" title="Update your site name and colors">
-    For a first change, let's update the name and colors of your docs site.
+    <Note>Each `.skill` file is independently installable. You can install a single builder skill, a single reviewer skill, or any combination. You do not need the full suite installed to use any individual skill.</Note>
+  </Step>
+  <Step title="Trigger the skill with natural language">
+    Phrase your request in natural language. The skill's frontmatter declares a triggering description that Claude matches against your phrasing. You do not need to invoke a skill name directly.
 
-    1. Open `docs.json` in your editor.
-    2. Change the `"name"` field to your project name.
-    3. Update the `"colors"` to match your brand.
-    4. Save and see your changes instantly at `http://localhost:3000`.
+    Example triggers:
 
-    <Tip>Try changing the primary color to see an immediate difference!</Tip>
-  </Accordion>
-</AccordionGroup>
+    ```text
+    Build a HARA for a new ECU project — Electronic Stability Control
+    ```
 
-### Step 3: Go live
+    ```text
+    Create an ISO 26262 Item Definition for a Brake-by-Wire system
+    ```
 
-<Accordion icon="rocket" title="Publish your docs">
-  1. Commit and push your changes.
-  2. Your docs will update and be live in moments!
-</Accordion>
+    ```text
+    Run a TARA for our gateway ECU
+    ```
 
-## Next steps
+    Claude selects the matching skill, requests any required inputs (project name, ASIL targets, upstream artifacts), and produces the structured xlsx output.
+  </Step>
+</Steps>
 
-Now that you have your docs running, explore these key features:
+## Popular skills and their trigger phrases
 
-<CardGroup cols={2}>
+| Skill | Trigger phrase example | Standard |
+|---|---|---|
+| `hara-builder` | "Build a HARA for a new ECU project — Electronic Stability Control" | ISO 26262-3 |
+| `hara-reviewer` | "Review the HARA for our ESC project" | ISO 26262-3 |
+| `tara-builder` | "Run a TARA for our gateway ECU" | ISO/SAE 21434 |
+| `fsc-builder` | "Create an FSC from the approved HARA" | ISO 26262-3 |
+| `fmeda-builder` | "Build an FMEDA for the power supply IC — ASIL D" | ISO 26262-5 |
+| `item-definition-builder` | "Create an ISO 26262 Item Definition for a Brake-by-Wire system" | ISO 26262-3 |
+| `dfmea-builder` | "Build a DFMEA for the EPS controller" | AIAG-VDA 2019 |
+| `ppap-package-builder` | "Assemble a PPAP package for the ECU submission" | AIAG PPAP 4th ed. |
+| `aspice-assessment-builder` | "Run an ASPICE assessment for SWE.1 and SWE.2" | ASPICE PAM 3.1 |
+| `tsc-builder` | "Derive a TSC from the approved FSC" | ISO 26262-3 |
+| `safety-case-builder` | "Build a GSN safety case pulling from all upstream artifacts" | ISO 26262-2 |
+| `uds-services-builder` | "Build a UDS service catalog for the body control module" | ISO 14229-1 |
+| `autosar-swc-builder` | "Create an AUTOSAR Classic SWC for the torque sensor" | AUTOSAR R22-11 |
+| `sotif-analysis-builder` | "Build a SOTIF analysis for the front radar system" | ISO 21448 |
 
-<Card title="Write Content" icon="pen-to-square" href="/essentials/markdown">
-  Learn MDX syntax and start writing your documentation.
-</Card>
+## How builder outputs feed downstream skills
 
-<Card title="Customize style" icon="palette" href="/essentials/settings">
-  Make your docs match your brand perfectly.
-</Card>
+<Note>Builder outputs are xlsx files that serve as stable file-format contracts. A downstream builder skill consumes the upstream builder's xlsx as its input — the HARA feeds the FSC, the FSC feeds the TSC, and so on through the full ISO 26262 chain. Maintaining this chain means a change in one phase automatically propagates downstream without manual re-keying.</Note>
 
-<Card title="Add code examples" icon="square-code" href="/essentials/code">
-  Include syntax-highlighted code blocks.
-</Card>
+After running a builder, pass its xlsx output to the matching reviewer:
 
-<Card title="API documentation" icon="code" href="/api-reference/introduction">
-  Auto-generate API docs from OpenAPI specs.
-</Card>
+```text
+Review the HARA I just created — here is the xlsx output
+```
 
-</CardGroup>
-
-<Note>
-  **Need help?** See our [full documentation](https://mintlify.com/docs) or join our [community](https://mintlify.com/community).
-</Note>
+The reviewer produces a visual dashboard with KPI tiles, a compliance bar, a stacked rating breakdown, and a findings table. It never modifies the source artifact — any gap goes into a Recommended Actions section. Once the reviewer confirms the artifact, it is ready to feed the next phase builder.

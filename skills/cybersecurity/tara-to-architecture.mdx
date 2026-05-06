@@ -1,0 +1,161 @@
+---
+title: "TARA Through CS Architecture: Core Cybersecurity Skills"
+description: "Deep dive into the four ISO/SAE 21434 chain skills: threat modeling with STRIDE, CAL assignment, CSR derivation, and cryptographic architecture hardening."
+---
+
+The first four links of the ISO/SAE 21434 chain — TARA, Cybersecurity Goals, Cybersecurity Concept, and Cybersecurity Architecture — form the analytical backbone that every downstream deliverable depends on. Each builder skill in this group consumes the previous skill's xlsx output and adds a new layer of structured engineering content. Reviewer skills run ISO/SAE 21434 confirmation-measure checklists against each artifact and produce visual dashboards that flag gaps before the next phase begins.
+
+<Note>
+  UN R155 type approval requires documented evidence that threat analysis, risk treatment decisions, and cybersecurity requirements are traceable from assets through to the implemented architecture. The chain of four skills on this page produces that evidence trail automatically.
+</Note>
+
+## TARA builder and reviewer
+
+`tara-builder` produces a Threat Analysis and Risk Assessment worksheet covering every asset in the item's scope. `tara-checklist-reviewer` validates the output against the ISO/SAE 21434 §15 confirmation measures.
+
+### STRIDE threat model
+
+Every threat in the TARA is classified against one or more STRIDE categories:
+
+<Tabs>
+  <Tab title="Spoofing">
+    An attacker impersonates a legitimate entity — for example, injecting CAN messages that appear to originate from a trusted ECU. The TARA records the asset, the spoofed entity, and the attack path.
+  </Tab>
+  <Tab title="Tampering">
+    Unauthorized modification of data or firmware — for example, overwriting a calibration parameter via a diagnostic service with insufficient access control.
+  </Tab>
+  <Tab title="Repudiation">
+    An actor denies performing an action that cannot be disproved due to missing or forgeable audit logs — relevant to OTA update authorization and diagnostic session logging.
+  </Tab>
+  <Tab title="Information disclosure">
+    Exposure of confidential data — for example, extracting cryptographic keys from flash memory through a debug interface left enabled in production.
+  </Tab>
+  <Tab title="Denial of Service">
+    Disrupting availability of a service or bus — for example, flooding a CAN bus to prevent safety-relevant messages from reaching their destination.
+  </Tab>
+  <Tab title="Elevation of privilege">
+    Gaining capabilities beyond the attacker's authorized level — for example, escalating from a read-only diagnostic session to a programming session without valid authentication.
+  </Tab>
+</Tabs>
+
+### Attack feasibility rating
+
+For each threat scenario, `tara-builder` rates attack feasibility across five dimensions as defined in ISO/SAE 21434 §15. The combined feasibility rating, together with the impact rating, determines the Risk Value.
+
+| Dimension | What it measures |
+|-----------|-----------------|
+| Elapsed Time | Time required to develop and execute the attack |
+| Specialist Expertise | Level of knowledge required (layman → proficient → expert → multiple experts) |
+| Knowledge of Item | Availability of information about the target (public → restricted → sensitive → classified) |
+| Window of Opportunity | Access window to the target (unlimited → easy → moderate → difficult) |
+| Equipment | Tools and hardware required (standard → specialized → bespoke → multiple bespoke) |
+
+### Risk Value matrix
+
+The Risk Value per ISO/SAE 21434 §15 is derived from the combined feasibility level and the impact rating across four impact categories: safety, financial, operational, and privacy. The reviewer verifies that every threat scenario has a documented risk treatment decision (avoiding, reducing, sharing, or accepting the risk).
+
+**Trigger phrase:** "Run a TARA for our gateway ECU"
+
+---
+
+## CS Goals builder and reviewer
+
+`cs-goals-builder` derives cybersecurity goals from the TARA risk values and assigns a Cybersecurity Assurance Level to each goal. `cs-goals-checklist-reviewer` verifies goal completeness and CAL rationale.
+
+### CAL assignment
+
+<Steps>
+  <Step title="Identify risk values requiring treatment">
+    The builder reads the TARA worksheet and filters threat scenarios where the risk treatment decision is "reduce" or "avoid". Each such scenario requires at least one cybersecurity goal.
+  </Step>
+  <Step title="Formulate cybersecurity goals">
+    Goals are expressed as properties the item must maintain — for example, "The gateway ECU shall ensure that only authenticated ECUs can transmit on the powertrain CAN bus."
+  </Step>
+  <Step title="Assign CAL 1–4">
+    CAL (Cybersecurity Assurance Level) is assigned based on the Risk Value of the threat scenarios the goal addresses. CAL 4 represents the highest assurance requirement and drives the most rigorous verification activities.
+
+    | CAL | Typical Risk Value range | Assurance requirement |
+    |-----|--------------------------|----------------------|
+    | CAL 1 | Low | Basic review |
+    | CAL 2 | Medium | Structured analysis |
+    | CAL 3 | High | Independent review |
+    | CAL 4 | Critical | Formal verification or penetration testing |
+  </Step>
+</Steps>
+
+---
+
+## CS Concept builder and reviewer
+
+`cs-concept-builder` maps cybersecurity goals to Cybersecurity Requirements (CSRs), organized by CIA+A cybersecurity property. `cs-concept-checklist-reviewer` validates coverage and traceability.
+
+### CSR derivation per CIA+A property
+
+<AccordionGroup>
+  <Accordion title="Confidentiality">
+    CSRs that prevent unauthorized access to information. Examples include requirements for encrypted storage of private keys, access-controlled diagnostic services, and authenticated key exchange protocols.
+  </Accordion>
+  <Accordion title="Integrity">
+    CSRs that prevent unauthorized modification of data or code. Examples include requirements for message authentication codes on CAN signals, cryptographic verification of firmware images before execution, and write-protection for calibration parameters in non-volatile memory.
+  </Accordion>
+  <Accordion title="Availability">
+    CSRs that maintain service continuity under adversarial conditions. Examples include requirements for bus-load monitoring with automatic rate limiting, watchdog supervision of security-critical tasks, and graceful degradation modes that maintain minimum safe functionality during a detected attack.
+  </Accordion>
+  <Accordion title="Authenticity">
+    CSRs that ensure data and entities are genuine. Examples include requirements for ECU identity certificates, authenticated OTA update packages, and challenge-response authentication for diagnostic session escalation.
+  </Accordion>
+</AccordionGroup>
+
+Every CSR in the output is traced to one or more cybersecurity goals, and each goal is traced back to the TARA threat scenarios it addresses. This bidirectional traceability is the primary evidence artifact for UN R155 type-approval audits.
+
+---
+
+## CS Architecture builder and reviewer
+
+`cs-architecture-builder` allocates CSRs to architectural elements and produces a cryptographic inventory, key management lifecycle, and secure boot chain description. `cs-architecture-checklist-reviewer` verifies that every CSR is addressed by at least one architectural measure.
+
+### Cryptographic algorithm inventory
+
+The builder generates a table of all cryptographic algorithms used across the item, with algorithm selection rationale traceable to the CSR each algorithm addresses.
+
+| Algorithm | Key length | Typical use case |
+|-----------|-----------|-----------------|
+| AES | 128 / 256 bit | Symmetric encryption of stored secrets and communication payloads |
+| RSA | 2048 / 4096 bit | Key encapsulation, certificate signatures |
+| ECDSA | P-256 / P-384 | Firmware image signatures, ECU identity certificates |
+| SHA | 256 / 512 bit | Message authentication codes, firmware hash verification |
+
+### Key management lifecycle
+
+The key management worksheet covers the full lifecycle of every cryptographic key in the item:
+
+<Steps>
+  <Step title="Generation">
+    Key generation method (on-device HSM, off-device PKI), entropy source, and generation environment security requirements.
+  </Step>
+  <Step title="Storage">
+    Storage location (HSM secure storage, encrypted NvM), access control policy, and anti-tamper requirements.
+  </Step>
+  <Step title="Distribution">
+    Key provisioning protocol during manufacturing, secure key injection procedures, and key escrow policy.
+  </Step>
+  <Step title="Usage">
+    Permitted operations, usage counter limits, and conditions under which the key must be considered compromised.
+  </Step>
+  <Step title="Revocation and destruction">
+    Revocation mechanism (CRL, OCSP, OTA revocation list), destruction procedure, and post-revocation behavior.
+  </Step>
+</Steps>
+
+### Secure boot chain
+
+The secure boot chain table maps each boot stage to its verification mechanism, trusted anchor, and failure mode behavior:
+
+- **Stage 0 (ROM bootloader):** Immutable root of trust, verifies Stage 1 using an OEM public key burned into OTP memory
+- **Stage 1 (secondary bootloader):** Verifies the application firmware using ECDSA over SHA-256
+- **Application firmware:** Verifies the integrity of all partition signatures before enabling peripheral access
+- **Runtime attestation:** Periodic re-verification of critical code sections using HSM-backed measurements
+
+### Hardware Security Module references
+
+The architecture skill references HSM integration points for each security mechanism, noting whether the HSM is a dedicated security IC, an integrated HSM in the microcontroller (e.g., SHE, HSM block in Aurix/S32K), or a software-emulated secure element with reduced assurance.

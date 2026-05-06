@@ -1,0 +1,134 @@
+---
+title: "MBSE, ARCADIA, and SysML Diagram Skills"
+description: "Seven builder/reviewer pairs for ARCADIA-style MBSE model architecture and OMG SysML 1.6/2.0 diagrams across the full systems engineering lifecycle."
+---
+
+Model-Based Systems Engineering disciplines demand precise, layered representations of a system before a single line of code or schematic is drawn. The seven skill pairs in this section cover the two complementary modeling languages used across the automotive and aerospace industries: the ARCADIA method for MBSE and OMG SysML for diagram-level specification. Each builder skill produces a structured artifact that a matching reviewer skill then evaluates against a confirmation-measures checklist, producing a visual dashboard with KPI tiles and findings tables.
+
+<Tabs>
+  <Tab title="MBSE — ARCADIA">
+    The three MBSE pairs follow the ARCADIA methodology, which structures a system model into four successive abstraction layers. Each layer refines the previous one, driving from stakeholder intent down to physical deployment.
+
+    <AccordionGroup>
+      <Accordion title="mbse-model-architecture-builder + mbse-model-architecture-checklist-reviewer" defaultOpen={true}>
+        Produces an ARCADIA-style four-layer model architecture for any named system.
+
+        **The four layers:**
+
+        | Layer | Abbreviation | Concerns |
+        |---|---|---|
+        | Operational Analysis | OA | Stakeholder needs, operational capabilities, activities in the mission context |
+        | System Analysis | SA | System capabilities, missions, and scenarios derived from OA |
+        | Logical Architecture | LA | Logical components, functional chains, and interface specifications |
+        | Physical Architecture | PA | Physical components, deployment topology, and physical links |
+
+        Each layer is traceable to the one above it. The reviewer verifies completeness of all four layers, traceability links between layers, and coverage of stakeholder needs in the OA.
+
+        <Tip>
+          Trigger phrase: "Build an MBSE model architecture for [system name]"
+        </Tip>
+      </Accordion>
+
+      <Accordion title="mbse-requirements-allocation-builder + mbse-requirements-allocation-checklist-reviewer">
+        Produces a requirements decomposition artifact that maps system-level requirements to logical and physical components.
+
+        **Coverage:**
+        - Requirements decomposition across ARCADIA layers
+        - Explicit allocation relationships: `satisfy`, `derive`, `verify`, `refine`
+        - Requirements-to-component traceability matrix with allocation status per component
+
+        The reviewer checks that every requirement carries at least one allocation relationship and that no component is allocated a requirement it cannot satisfy given its stated responsibilities.
+      </Accordion>
+
+      <Accordion title="mbse-system-context-builder + mbse-system-context-checklist-reviewer">
+        Produces a system context model that establishes the boundary between the system-of-interest and its environment before architectural decisions are made.
+
+        **Coverage:**
+        - System boundary definition
+        - Human actors and system actors with interaction descriptions
+        - Use cases connecting actors to system capabilities
+        - Stakeholder needs capture with priority and source attribution
+
+        The reviewer validates that every actor has at least one use case, that the boundary is unambiguous, and that all stakeholder needs are traceable to at least one use case.
+      </Accordion>
+    </AccordionGroup>
+  </Tab>
+
+  <Tab title="SysML — OMG 1.6 / 2.0">
+    The four SysML pairs conform to OMG SysML 1.6 with forward compatibility for SysML 2.0 constructs. Each diagram type targets a distinct modeling concern, from structural decomposition through behavioral specification.
+
+    <AccordionGroup>
+      <Accordion title="sysml-block-diagram-builder + sysml-block-diagram-checklist-reviewer" defaultOpen={true}>
+        Produces Block Definition Diagrams (BDD) and Internal Block Diagrams (IBD) for a named system or subsystem.
+
+        **Structural elements covered:**
+        - Blocks with value properties, parts, and references
+        - Standard ports and flow ports
+        - Connectors between parts and item flows across connectors
+        - Part decomposition hierarchies in the BDD; internal wiring in the IBD
+
+        The reviewer checks block completeness, port typing, connector coverage, and item flow directionality.
+
+        <Tip>
+          Trigger phrase: "Build a SysML block diagram for [system]"
+        </Tip>
+      </Accordion>
+
+      <Accordion title="sysml-requirement-diagram-builder + sysml-requirement-diagram-checklist-reviewer">
+        Produces a SysML Requirement Diagram capturing requirements as first-class model elements with typed relationships.
+
+        **Requirement block attributes:**
+        - `text` — normative requirement statement
+        - `id` — unique requirement identifier
+        - `risk` — risk classification
+        - `verifyMethod` — analysis, inspection, test, or demonstration
+
+        **Typed relationships:**
+        `derive`, `satisfy`, `verify`, `refine`, `trace`, `copy`
+
+        The reviewer verifies that every requirement block has a populated `id` and `text`, that `satisfy` relationships link to blocks capable of satisfying the requirement, and that `verify` relationships link to test cases or verification elements.
+      </Accordion>
+
+      <Accordion title="sysml-activity-diagram-builder + sysml-activity-diagram-checklist-reviewer">
+        Produces a SysML Activity Diagram specifying the behavior of a function, use case, or operational scenario.
+
+        **Behavioral elements covered:**
+        - Activities and actions (call behavior, call operation, accept event, send signal)
+        - Control flows and object flows with typed object nodes
+        - Decision nodes, fork nodes, join nodes, and merge nodes
+        - Swim-lane partitions allocated to actors or components
+
+        The reviewer checks that every flow is connected, that fork nodes are matched by join nodes, that decision nodes carry guard labels, and that all swim lanes are traceable to a named actor or component.
+      </Accordion>
+
+      <Accordion title="sysml-state-machine-builder + sysml-state-machine-checklist-reviewer">
+        Produces a SysML State Machine Diagram specifying the lifecycle of a block, component, or mode-managed system.
+
+        **State machine elements covered:**
+        - States (simple and composite) with entry, do, and exit behaviors
+        - Initial and final pseudostates
+        - Transitions with trigger, guard condition `[condition]`, and effect (action)
+        - Composite states with concurrent and mutually exclusive regions
+        - Shallow history `H` and deep history `H*` pseudostates
+
+        The reviewer verifies reachability of all states, completeness of guard conditions on branching transitions, and correct use of history pseudostates within composite states.
+      </Accordion>
+    </AccordionGroup>
+  </Tab>
+</Tabs>
+
+## Skill pairing pattern
+
+Every skill in this section follows the same builder + reviewer contract. The builder produces a structured xlsx artifact. The reviewer receives that artifact and runs a confirmation-measures checklist, then outputs a dashboard with:
+
+<Columns cols={3}>
+  <Card title="KPI tiles" icon="chart-bar">
+    Completion percentages, traceability coverage, and layer or diagram population counts.
+  </Card>
+  <Card title="Findings table" icon="table">
+    Gap items with severity, location, and recommended action — never modifications to the source artifact.
+  </Card>
+  <Card title="Compliance bar" icon="shield-check">
+    Section-by-section rating breakdown against the applicable checklist criteria.
+  </Card>
+</Columns>

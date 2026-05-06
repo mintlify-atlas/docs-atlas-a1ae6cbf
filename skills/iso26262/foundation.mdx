@@ -1,0 +1,84 @@
+---
+title: "ISO 26262 Foundation: Item Definition, Safety Plan, DIA"
+description: "Three builder/reviewer skill pairs that establish the contractual and planning backbone of every ISO 26262 functional safety program before concept phase begins."
+---
+
+Every ISO 26262 program must erect three load-bearing documents before any hazard analysis or safety requirement can be written: an Item Definition that draws the system boundary, a Safety Plan that commits the program to a lifecycle execution strategy, and a Development Interface Agreement that allocates safety responsibilities between customer and supplier. These three foundation skill pairs produce those documents from structured inputs and then run a confirmation-measures checklist against each output, so your program enters concept phase with auditable, standards-compliant artifacts already in place.
+
+<AccordionGroup>
+  <Accordion title="item-definition-builder + item-def-checklist-reviewer" icon="file-circle-plus">
+    **Standard reference:** ISO 26262-3 §5
+
+    The `item-definition-builder` produces a complete Item Definition document covering system boundary, intended functions, operational scenarios, and an initial brainstorm seed list for the downstream HARA. The `item-def-checklist-reviewer` runs the ISO 26262-3 §5 confirmation checklist against that output and returns a visual dashboard with KPI tiles, compliance bars, and a findings table of any gaps.
+
+    **Trigger phrase**
+
+    ```text
+    Create an ISO 26262 Item Definition for [system name]
+    ```
+
+    **Inputs**
+    - System name and vehicle integration context
+    - Intended functions list (or high-level description to derive from)
+    - Operational modes and environments (optional — builder derives defaults if omitted)
+
+    **Outputs**
+    - System boundary diagram description with external interfaces enumerated
+    - Intended functions with performance and availability targets
+    - Operational scenarios (nominal, degraded, end-of-life, misuse)
+    - Hazard brainstorm seed list for HARA input
+    - Structured xlsx artifact formatted to ISO 26262-3 §5 table requirements
+  </Accordion>
+
+  <Accordion title="safety-plan-builder + safety-plan-checklist-reviewer" icon="calendar-check">
+    **Standard reference:** ISO 26262-2 §6
+
+    The `safety-plan-builder` produces a project-specific Safety Plan covering the complete ISO 26262 lifecycle workpackage structure, phase milestones, competence matrix, tool classification, and confirmation measure schedule. The `safety-plan-checklist-reviewer` verifies each required element against the ISO 26262-2 §6 normative requirements and flags gaps with recommended actions.
+
+    **Trigger phrase**
+
+    ```text
+    Build a Safety Plan for our [project] ISO 26262 program
+    ```
+
+    **Inputs**
+    - Project name, vehicle program, and target SOP date
+    - ASIL targets (one or more, based on preliminary item scope)
+    - Organizational roles and responsible parties
+
+    **Outputs**
+    - Workpackage breakdown aligned to ISO 26262 lifecycle phases (concept → system → HW → SW → production → operations)
+    - Phase milestone schedule with gate review dates
+    - Competence matrix mapping roles to required qualifications
+    - Tool classification table (TD1/TD2/TD3) with qualification strategy
+    - Confirmation measure plan (reviews, audits, assessments) per phase
+    - Structured xlsx artifact with all Safety Plan tables
+  </Accordion>
+
+  <Accordion title="dia-builder + dia-checklist-reviewer" icon="handshake">
+    **Standard reference:** ISO 26262-8 §5
+
+    The `dia-builder` produces a Development Interface Agreement between an OEM and a Tier-1 supplier (or between two internal organizational units) covering the full responsibility allocation matrix for every ISO 26262 lifecycle activity. The `dia-checklist-reviewer` verifies that the DIA covers all normative elements required by ISO 26262-8 §5 and surfaces any unresolved responsibility gaps.
+
+    **Trigger phrase**
+
+    ```text
+    Generate a DIA for our Tier-1/OEM interface
+    ```
+
+    **Inputs**
+    - Customer and supplier organization names
+    - Item name and ASIL targets
+    - Initial sketch of responsibility split (optional — builder proposes defaults)
+
+    **Outputs**
+    - Full responsibility allocation matrix: for each ISO 26262 activity, who leads, who supports, and who confirms
+    - Handoff artifact list with format and timing agreements
+    - Dispute resolution and change management clauses
+    - Structured xlsx artifact with DIA responsibility table per ISO 26262-8 §5
+  </Accordion>
+</AccordionGroup>
+
+<Note>
+  The three foundation artifacts feed directly into the concept phase chain. The Item Definition provides the function list and hazard seeds consumed by the `hara-builder`. The Safety Plan governs which confirmation measures must be applied to every downstream artifact. The DIA locks responsibility assignments before any work product is produced, preventing accountability gaps at audit time.
+</Note>

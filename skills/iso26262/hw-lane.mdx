@@ -1,0 +1,89 @@
+---
+title: "ISO 26262 HW Lane Skills: Part 5 Hardware Development"
+description: "Four builder/reviewer skill pairs covering hardware safety requirements, architecture, HW-SW interface, and FMEDA with automatic ASIL threshold verification."
+---
+
+ISO 26262 Part 5 governs hardware development from safety requirements through architecture, hardware-software interface, and quantitative reliability analysis. The four skill pairs in the HW lane follow the same builder/reviewer contract pattern as the rest of the suite: each builder consumes the upstream artifact as its input, produces a structured xlsx deliverable, and the matched reviewer applies a confirmation-measures checklist with quantitative threshold verification where applicable. The FMEDA reviewer is the most analytically intensive step — it computes SPFM, LFM, and PMHF from component failure rate data and automatically checks results against the per-ASIL targets defined in ISO 26262-5 §8.
+
+<AccordionGroup>
+  <Accordion title="hw-safety-reqs-builder + reviewer" icon="list-check">
+    **Standard reference:** ISO 26262-5 §6
+
+    The `hw-safety-reqs-builder` derives the Hardware Safety Requirements from the HW-TSRs produced by the TSC. It produces a requirement set with ASIL tags, verification methods, and traceability back to each originating HW-TSR. The reviewer confirms completeness of coverage, correct ASIL inheritance, and that every HW-TSR has at least one allocated HW safety requirement.
+
+    **Inputs**
+    - TSC artifact containing the HW-TSR list with ASIL assignments
+
+    **Outputs**
+    - HW Safety Requirements with unique identifiers and ASIL tags
+    - Verification method per requirement (analysis, inspection, test, simulation)
+    - Traceability matrix: HW-SR ↔ HW-TSR ↔ FSR ↔ safety goal
+    - Structured xlsx artifact per ISO 26262-5 §6
+  </Accordion>
+
+  <Accordion title="hw-architecture-builder + reviewer" icon="draw-square">
+    **Standard reference:** ISO 26262-5 §7
+
+    The `hw-architecture-builder` produces a refined hardware architecture at the PCB, IC, and package level with explicit safety mechanism allocation. It maps each HW safety requirement to a concrete hardware element and documents the safety mechanism assigned to cover each failure mode. The reviewer checks that no HW-SR is unallocated and that safety mechanism selection is appropriate for the target ASIL.
+
+    **Inputs**
+    - HW Safety Requirements artifact
+    - PCB or IC partitioning description (top-level block diagram sufficient)
+
+    **Outputs**
+    - Refined hardware block diagram (PCB / IC / package hierarchy)
+    - Safety mechanism allocation table: element → failure mode → safety mechanism → ASIL coverage
+    - Hardware element descriptions with diagnostic coverage rationale
+    - Interface definitions between hardware subsystems
+    - Structured xlsx artifact per ISO 26262-5 §7
+  </Accordion>
+
+  <Accordion title="hsi-builder + reviewer" icon="plug">
+    **Standard reference:** ISO 26262-5 §8 / ISO 26262-4 §7.4
+
+    The `hsi-builder` produces a contract-grade Hardware-Software Interface specification from the HSI scaffold generated in the TSC. It expands every signal entry into a full specification with direction, data type, valid range, update rate, error notification protocol, and safety relevance tag. As a convenience artifact, it also generates a C header file containing the HSI signal definitions ready for inclusion in both the hardware abstraction layer and the SW-side HSI implementation.
+
+    **Inputs**
+    - TSC HSI scaffold (signal list with initial timing constraints)
+    - HW architecture artifact (for interface ownership assignment)
+
+    **Outputs**
+    - Full HSI specification table: signal name, direction, data type, range, rate, error protocol, ASIL tag
+    - C header file (`hsi_contract.h`) with typed signal definitions and range-check macros
+    - Ownership matrix: which signals are hardware-owned vs. software-owned
+    - Structured xlsx artifact per ISO 26262-5 §8
+  </Accordion>
+
+  <Accordion title="fmeda-builder + reviewer" icon="calculator">
+    **Standard reference:** ISO 26262-5 §8 (FMEDA tables and metrics)
+
+    The `fmeda-builder` performs a formula-driven Failure Modes, Effects, and Diagnostic Coverage Analysis. It computes Single-Point Fault Metric (SPFM), Latent Fault Metric (LFM), and Probabilistic Metric for random Hardware Failures (PMHF) from component failure rate data and diagnostic coverage estimates. The reviewer automatically verifies computed metrics against the per-ASIL quantitative targets and flags any element or system metric that falls below threshold.
+
+    **Inputs**
+    - HW architecture artifact with component list
+    - Component failure rate data (FIT rates from supplier data sheets, IEC 62380, SN 29500, or MIL-HDBK-217)
+    - Diagnostic coverage estimates per safety mechanism
+
+    **Outputs**
+    - FMEDA worksheet: component → failure mode → failure rate → failure category (SPF / RF / MPF latent / MPF detected) → diagnostic coverage
+    - Computed SPFM, LFM, and PMHF values at element and system level
+    - Auto-verification results against ASIL targets (pass/fail per metric)
+    - Residual risk summary with recommended corrective actions for failing metrics
+    - Structured xlsx artifact per ISO 26262-5 §8
+
+    **Auto-verification thresholds**
+
+    | ASIL | SPFM target | LFM target |
+    |------|-------------|------------|
+    | A    | ≥ 60%       | ≥ 60%      |
+    | B    | ≥ 90%       | ≥ 60%      |
+    | C    | ≥ 97%       | ≥ 80%      |
+    | D    | ≥ 99%       | ≥ 90%      |
+
+    PMHF is verified against the ASIL-specific probabilistic target defined in ISO 26262-5 Table 4 (ASIL B: < 10⁻⁷/h, ASIL C/D: < 10⁻⁸/h).
+  </Accordion>
+</AccordionGroup>
+
+<Note>
+  The FMEDA artifact is consumed directly by the `safety-case-builder` as quantitative evidence that the hardware architecture meets the probabilistic failure targets. Ensure that failure rate sources are documented in the FMEDA (data sheet version, standard edition, operating conditions) because the safety case reviewer will flag any unattributed FIT values as a finding.
+</Note>
